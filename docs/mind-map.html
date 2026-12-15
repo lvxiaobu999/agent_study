@@ -1,0 +1,3412 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Agent 学习导图</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe id="zcode-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Agent 学习导图" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Agent 学习导图&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: var(--gen-ui-card, light-dark(#ffffff, #2b2b2b));
+  --card-border: var(--gen-ui-card-border, var(--border));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --gen-ui-primary, light-dark(#000000, #ffffff)
+  );
+  --content-accent: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --gen-ui-primary-foreground,
+    light-dark(rgb(255 255 255), rgb(0 0 0))
+  );
+  --secondary: var(
+    --gen-ui-secondary,
+    light-dark(rgb(230 230 230), rgb(54 54 54))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --gen-ui-input-border-focused,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--content-accent);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: var(--font-size-base);
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: var(--font-text-sm-size, calc(var(--font-size-base) - 2px));
+  --font-size-h1: var(--font-heading-md-size, calc(var(--font-size-base) + 4px));
+  --font-size-h2: var(--font-heading-sm-size, calc(var(--font-size-base) + 2px));
+  --font-size-h3: var(--font-heading-xs-size, var(--font-size-base));
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  /* 旧比例圆角会产生非标准档位；独立 token 与 App 层级保持一致。 */
+  --radius-sm: var(--border-radius-sm, 4px);
+  --radius-md: var(--border-radius-md, 6px);
+  --radius-lg: var(--border-radius-lg, 8px);
+  --radius-xl: var(--border-radius-xl, 12px);
+  --radius-2xl: var(--radius-xl);
+  --control-radius: var(--radius-lg);
+  --input-bg: var(--gen-ui-input, light-dark(#ffffff, #2b2b2b));
+  --input-bg-focused: var(--gen-ui-input-focused, var(--input-bg));
+  --input-border: var(--gen-ui-input-border, var(--input));
+  --input-border-hover: var(--gen-ui-input-border-hover, var(--border));
+  /* 独立导出没有宿主 focused token，仍需保留可辨认的键盘焦点。 */
+  --input-border-focused: var(--gen-ui-input-border-focused, var(--ring));
+  --placeholder: var(--gen-ui-foreground-subtlest, var(--muted-foreground));
+  --hover: var(--gen-ui-hover, var(--muted));
+  --selected: var(--gen-ui-selected, var(--muted));
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--content-accent);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* 只计算可见圆角容器，任意布局 wrapper 不增加层级。 */
+:is(.card, .widget) {
+  --control-radius: var(--radius-lg);
+}
+:is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-lg);
+  --control-radius: var(--radius-md);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-md);
+  --control-radius: var(--radius-sm);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-sm);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--gen-ui-border, var(--input));
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: transparent;
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  border-color: var(--gen-ui-border-hover, var(--border));
+  background: color-mix(in srgb, var(--input-bg) 50%, transparent);
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  border-color: transparent;
+  color: var(--foreground);
+  background: var(--hover);
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.btn-secondary {
+  border-color: transparent;
+  background: var(--secondary);
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+/* 固定高度叠加正文行高会让放大字号溢出；变体仅约束最小高度，保留内容增长。 */
+.btn:is(.btn-xs, .btn-sm, .btn-lg) {
+  line-height: 1;
+  padding-block: 2px;
+}
+.btn-xs {
+  min-height: 20px;
+}
+.btn-sm {
+  min-height: 24px;
+}
+.btn-lg {
+  min-height: 32px;
+  padding-inline: 10px;
+}
+.btn svg.lucide {
+  --icon-size: 14px;
+}
+.btn-xs svg.lucide {
+  --icon-size: 10px;
+}
+.btn-sm svg.lucide {
+  --icon-size: 12px;
+}
+.btn-lg svg.lucide {
+  --icon-size: 16px;
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  -webkit-app-region: no-drag;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px;
+  padding: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  width: 100%;
+  min-height: 28px;
+  justify-content: flex-start;
+  padding: 4px 8px;
+  font-size: var(--font-size-small);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover);
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: var(--input-bg);
+}
+
+.form-control::placeholder {
+  color: var(--placeholder);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--input-bg);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 64px;
+  padding: 8px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--input-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+
+.form-select:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+.form-control.form-control-sm, .form-select.form-select-sm {
+  min-height: 28px;
+}
+.form-control.form-control-xs, .form-select.form-select-xs {
+  min-height: 24px;
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input-border);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input-border);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background-color: var(--input-bg);
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):not(:indeterminate):hover {
+  /* 半选不是未选中；避免 hover 覆盖 primary 背景导致横线失去对比。 */
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-foreground);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+  box-shadow: none;
+  content: &quot;&quot;;
+  transform: translate(1px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(15px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:indeterminate {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  display: block;
+  width: 8px;
+  height: 2px;
+  margin: 6px 3px;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+}
+.form-check-input:disabled {
+  opacity: 0.5;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: var(--gen-ui-border, var(--border));
+  color: var(--foreground);
+  background: var(--selected);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select,
+  .form-control.form-control-sm,
+  .form-control.form-control-xs,
+  .form-select.form-select-sm,
+  .form-select.form-select-xs,
+  .btn.btn-xs,
+  .btn.btn-sm,
+  .btn.btn-lg {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;zcode-visualization-widget-state&quot;&gt;__ZCODE_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(&quot;zcode-visualization-widget-state&quot;);
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(new Error(&quot;The host could not persist the widget state update&quot;), {
+      code: -32000,
+      data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+    });
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (nextState == null || typeof nextState !== &quot;object&quot; || isArray(nextState)) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(nextState, (_key, /** @type {unknown} */ value) =&gt; {
+      if (
+        typeof value === &quot;undefined&quot; ||
+        typeof value === &quot;function&quot; ||
+        typeof value === &quot;symbol&quot; ||
+        (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+      ) {
+        throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+      }
+      return value;
+    });
+    const parsedState = parse(inputState);
+    if (parsedState == null || typeof parsedState !== &quot;object&quot; || isArray(parsedState)) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(&quot;Widget state must be a JSON object of at most 16 KiB&quot;);
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some((/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(new TypeError(&quot;Visualization state does not support image attachments&quot;), {
+        code: -32602,
+        data: { code: &quot;images_unsupported&quot; },
+      });
+    }
+    state = storedState;
+    globalThis.zcode.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;zcode:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.zcode = {
+      ...globalThis.zcode,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;zcode:set_globals&quot;, {
+        detail: { globals: globalThis.zcode },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;zcode-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;widget-state-result&quot;) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (target == null || globalThis.navigator.userActivation?.isActive !== true) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;mm-agent-plan&quot; class=&quot;mm-deck&quot; role=&quot;group&quot; aria-label=&quot;导图：Agent 应用开发 12 周学习路线，以及落地项目 Deep Research Agent 的功能全景&quot;&gt;
+&lt;style&gt;
+.mm-deck {
+  display: grid;
+  gap: 10px;
+}
+.mm {
+  --mm-indent: 20px;
+  --mm-link: 30px;
+  --mm-gap: 10px;
+  --mm-col: 200px;
+  --mm-pad: 14px;
+  --mm-lh: calc(var(--font-size-base) * 1.5);
+  --mm-anchor: calc(5px + var(--mm-lh) / 2);
+  --mm-chip-anchor: var(--mm-anchor);
+  --mm-line: color-mix(in srgb, var(--foreground) 26%, transparent);
+  --mm-node: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --mm-node-hover: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --mm-stage-fill: color-mix(in srgb, var(--viz-series-1) 16%, transparent);
+  --mm-done-fill: color-mix(in srgb, var(--viz-series-3) 22%, transparent);
+  display: grid;
+  gap: var(--mm-gap);
+  container-type: inline-size;
+}
+.mm-root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.mm-root-meta {
+  color: color-mix(in srgb, var(--primary-foreground) 78%, transparent);
+}
+.mm-stages {
+  margin: 0;
+  padding: 0 0 0 var(--mm-indent);
+  list-style: none;
+}
+.mm-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(112px, 148px) var(--mm-link) minmax(0, 1fr);
+  align-items: start;
+  padding-bottom: var(--mm-gap);
+}
+.mm-stage:last-child {
+  padding-bottom: 0;
+}
+.mm-stage::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: calc(-1 * var(--mm-indent));
+  top: var(--mm-anchor);
+  width: var(--mm-indent);
+  height: 1px;
+  background: var(--mm-line);
+}
+.mm-stage::after {
+  content: &quot;&quot;;
+  position: absolute;
+  left: calc(-1 * var(--mm-indent));
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--mm-line);
+}
+.mm-stage:first-child::after {
+  top: calc(-1 * var(--mm-gap));
+}
+.mm-stage:last-child::after {
+  bottom: calc(100% - var(--mm-anchor));
+}
+.mm-stage-node {
+  position: relative;
+  display: grid;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: var(--mm-stage-fill);
+}
+.mm-stage-node::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: calc(-1 * var(--mm-indent) - 3px);
+  top: calc(var(--mm-anchor) - 3px);
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+}
+.mm-stage-name {
+  font-weight: 500;
+}
+.mm-stage-meta {
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+}
+.mm-link {
+  position: relative;
+  align-self: stretch;
+}
+.mm-link::before {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: var(--mm-anchor) 0 auto 0;
+  height: 1px;
+  background: var(--mm-line);
+}
+.mm-topics {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mm-col)), 1fr));
+  align-items: start;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0 0 0 var(--mm-pad);
+  list-style: none;
+}
+.mm-topics::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: 0;
+  top: var(--mm-anchor);
+  bottom: var(--mm-anchor);
+  width: 1px;
+  background: var(--mm-line);
+}
+.mm-topic {
+  position: relative;
+  min-width: 0;
+  padding: 2px 6px 2px 10px;
+  border-radius: var(--radius-md);
+  background: var(--mm-node);
+}
+.mm-topic.mm-first::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: calc(-1 * var(--mm-pad));
+  top: var(--mm-chip-anchor);
+  width: var(--mm-pad);
+  height: 1px;
+  background: var(--mm-line);
+}
+.mm-topic:has(.mm-toggle:hover),
+.mm-topic:has(.mm-toggle:focus-visible) {
+  background: var(--mm-node-hover);
+}
+.mm-toggle {
+  display: flex;
+  width: 100%;
+  min-height: calc(var(--mm-lh) + 6px);
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.mm-toggle &gt; span:first-child {
+  min-width: 0;
+}
+.mm-caret {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  color: var(--muted-foreground);
+  transition: transform 160ms ease;
+}
+.mm-caret i[data-lucide]::before {
+  content: &quot;▾&quot;;
+}
+.mm-toggle[aria-expanded=&quot;true&quot;] .mm-caret {
+  transform: rotate(180deg);
+}
+.mm-items {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 2px 4px 6px 2px;
+  list-style: none;
+}
+.mm-items[hidden] {
+  display: none;
+}
+.mm-items li {
+  position: relative;
+  padding-left: 14px;
+}
+.mm-items li::before {
+  content: &quot;&quot;;
+  position: absolute;
+  left: 2px;
+  top: calc(var(--mm-lh) / 2 - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--muted-foreground);
+}
+.mm-items li.mm-task {
+  font-weight: 500;
+}
+.mm-items li.mm-task::before {
+  background: var(--viz-series-3);
+}
+.mm-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(var(--mm-lh) + 6px);
+  background: var(--mm-done-fill);
+}
+.mm-done-icon {
+  display: inline-flex;
+  flex: none;
+}
+.mm-done-icon i[data-lucide]::before {
+  content: &quot;⚑&quot;;
+}
+@container (max-width: 469px) {
+  .mm-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mm-link {
+    height: 12px;
+    align-self: auto;
+  }
+  .mm-link::before {
+    inset: 0 auto 0 9px;
+    width: 1px;
+    height: auto;
+  }
+  .mm-topics {
+    --mm-pad: 22px;
+  }
+  .mm-topics::before {
+    left: 9px;
+    top: 0;
+  }
+}
+@media (pointer: coarse) {
+  .mm {
+    --mm-chip-anchor: 24px;
+  }
+  .mm-toggle {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-caret {
+    transition: none;
+  }
+}
+&lt;/style&gt;
+&lt;div class=&quot;nav nav-pills&quot; role=&quot;tablist&quot; aria-label=&quot;导图切换&quot;&gt;
+  &lt;button class=&quot;nav-link active&quot; id=&quot;mm-tab-roadmap&quot; role=&quot;tab&quot; aria-controls=&quot;mm-panel-roadmap&quot; aria-selected=&quot;true&quot; type=&quot;button&quot;&gt;12 周学习路线&lt;/button&gt;
+  &lt;button class=&quot;nav-link&quot; id=&quot;mm-tab-project&quot; role=&quot;tab&quot; aria-controls=&quot;mm-panel-project&quot; aria-selected=&quot;false&quot; type=&quot;button&quot;&gt;项目功能全景&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;mm-panel-roadmap&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;mm-tab-roadmap&quot;&gt;
+&lt;div class=&quot;mm&quot; data-map=&quot;roadmap&quot; role=&quot;group&quot; aria-label=&quot;学习路线：基础、中等、困难三个阶段，共 12 周&quot;&gt;
+&lt;div class=&quot;mm-root&quot;&gt;
+  &lt;h2&gt;Agent 应用开发 · 12 周学习路线&lt;/h2&gt;
+  &lt;span class=&quot;mm-root-meta text-small&quot;&gt;每课可展开看知识点和作业&lt;/span&gt;
+&lt;/div&gt;
+&lt;ol class=&quot;mm-stages&quot;&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;基础&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;第 1–4 周 · 手写循环&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B01&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-0&quot;&gt;
+          &lt;span&gt;B01 第一次调用大模型&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-0&quot; hidden&gt;
+          &lt;li&gt;消息角色与&quot;模型没有记忆&quot;&lt;/li&gt;
+          &lt;li&gt;Token 与上下文窗口&lt;/li&gt;
+          &lt;li&gt;OpenAI 兼容接口&lt;/li&gt;
+          &lt;li&gt;SSE 流式输出&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：带记忆的聊天助手&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B02&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-1&quot;&gt;
+          &lt;span&gt;B02 Prompt 与结构化输出&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-1&quot; hidden&gt;
+          &lt;li&gt;Prompt 五段式&lt;/li&gt;
+          &lt;li&gt;分隔符与 Few-shot&lt;/li&gt;
+          &lt;li&gt;JSON Schema 与 Pydantic&lt;/li&gt;
+          &lt;li&gt;校验失败后带反馈重试&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：信息抽取器&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B03&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-2&quot;&gt;
+          &lt;span&gt;B03 Tool Calling&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-2&quot; hidden&gt;
+          &lt;li&gt;工具调用的六步回合&lt;/li&gt;
+          &lt;li&gt;工具定义三要素&lt;/li&gt;
+          &lt;li&gt;tool 消息的格式规则&lt;/li&gt;
+          &lt;li&gt;执行容错&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：工具注册表&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B04&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-3&quot;&gt;
+          &lt;span&gt;B04 Agent 循环&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-3&quot; hidden&gt;
+          &lt;li&gt;ReAct 模式&lt;/li&gt;
+          &lt;li&gt;终止条件与最大步数&lt;/li&gt;
+          &lt;li&gt;多工具、多步调用&lt;/li&gt;
+          &lt;li&gt;循环卡死与兜底&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：手写 run_agent()&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B05&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-4&quot;&gt;
+          &lt;span&gt;B05 上下文与记忆&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-4&quot; hidden&gt;
+          &lt;li&gt;Token 估算与计费&lt;/li&gt;
+          &lt;li&gt;滑窗裁剪与摘要压缩&lt;/li&gt;
+          &lt;li&gt;工具结果截断&lt;/li&gt;
+          &lt;li&gt;会话持久化&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：自动摘要与恢复&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;B06&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-0-5&quot;&gt;
+          &lt;span&gt;B06 调试与可观测入门&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-0-5&quot; hidden&gt;
+          &lt;li&gt;逐步打印每一步&lt;/li&gt;
+          &lt;li&gt;Token 与费用统计&lt;/li&gt;
+          &lt;li&gt;结构化日志&lt;/li&gt;
+          &lt;li&gt;故障定位&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：Agent 运行报告&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;毕业作业：命令行 Agent（M0）&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;中等&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;第 5–8 周 · Web 应用&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M01&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-0&quot;&gt;
+          &lt;span&gt;M01 工程化&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-0&quot; hidden&gt;
+          &lt;li&gt;分层结构&lt;/li&gt;
+          &lt;li&gt;依赖注入&lt;/li&gt;
+          &lt;li&gt;用假模型做离线测试&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：重构成 agentkit 包&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M02&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-1&quot;&gt;
+          &lt;span&gt;M02 FastAPI 与 SSE&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-1&quot; hidden&gt;
+          &lt;li&gt;路由与 Pydantic 模型&lt;/li&gt;
+          &lt;li&gt;SSE 事件设计&lt;/li&gt;
+          &lt;li&gt;取消与超时&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：HTTP API 与事件流&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M03&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-2&quot;&gt;
+          &lt;span&gt;M03 前端运行界面&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-2&quot; hidden&gt;
+          &lt;li&gt;读 SSE&lt;/li&gt;
+          &lt;li&gt;运行时间线&lt;/li&gt;
+          &lt;li&gt;打字机与 Markdown 渲染&lt;/li&gt;
+          &lt;li&gt;中断与错误态&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：Agent 时间线界面&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M04&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-3&quot;&gt;
+          &lt;span&gt;M04 RAG 知识库&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-3&quot; hidden&gt;
+          &lt;li&gt;Embedding 与相似度&lt;/li&gt;
+          &lt;li&gt;分块与向量检索&lt;/li&gt;
+          &lt;li&gt;引用溯源&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：知识库搜索工具&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M05&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-4&quot;&gt;
+          &lt;span&gt;M05 真实世界的工具&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-4&quot; hidden&gt;
+          &lt;li&gt;网页搜索与正文抽取&lt;/li&gt;
+          &lt;li&gt;代码沙箱执行&lt;/li&gt;
+          &lt;li&gt;重试与降级&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：search / fetch / notes&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M06&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-5&quot;&gt;
+          &lt;span&gt;M06 MCP 协议&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-5&quot; hidden&gt;
+          &lt;li&gt;Tool、Resource、Prompt&lt;/li&gt;
+          &lt;li&gt;Server 与 Client&lt;/li&gt;
+          &lt;li&gt;stdio 传输&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：做成 MCP Server 并接入&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;M07&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-1-6&quot;&gt;
+          &lt;span&gt;M07 人在回路与持久化&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-1-6&quot; hidden&gt;
+          &lt;li&gt;高危操作审批&lt;/li&gt;
+          &lt;li&gt;会话持久化&lt;/li&gt;
+          &lt;li&gt;取消、重试与幂等&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：审批与恢复&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;毕业作业：Web 版调研助手 v1（M2）&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;困难&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;第 9–12 周 · 生产级&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A01&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-0&quot;&gt;
+          &lt;span&gt;A01 评估&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-0&quot; hidden&gt;
+          &lt;li&gt;非确定性的系统怎么测&lt;/li&gt;
+          &lt;li&gt;评估集&lt;/li&gt;
+          &lt;li&gt;LLM-as-judge&lt;/li&gt;
+          &lt;li&gt;回归对比&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：30 题评估集&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A02&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-1&quot;&gt;
+          &lt;span&gt;A02 全链路追踪&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-1&quot; hidden&gt;
+          &lt;li&gt;Trace 与 Span&lt;/li&gt;
+          &lt;li&gt;Langfuse 接入&lt;/li&gt;
+          &lt;li&gt;指标与看板&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：接入 Langfuse&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A03&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-2&quot;&gt;
+          &lt;span&gt;A03 规划与反思&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-2&quot; hidden&gt;
+          &lt;li&gt;Plan-and-Execute&lt;/li&gt;
+          &lt;li&gt;Reflection&lt;/li&gt;
+          &lt;li&gt;动态重规划&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：先规划再执行&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A04&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-3&quot;&gt;
+          &lt;span&gt;A04 多智能体与 LangGraph&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-3&quot; hidden&gt;
+          &lt;li&gt;分派、接力、并行&lt;/li&gt;
+          &lt;li&gt;StateGraph 与条件边&lt;/li&gt;
+          &lt;li&gt;迁移手写循环&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：三角色多 Agent&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A05&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-4&quot;&gt;
+          &lt;span&gt;A05 长任务与状态&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-4&quot; hidden&gt;
+          &lt;li&gt;Checkpoint 断点续跑&lt;/li&gt;
+          &lt;li&gt;并行子任务&lt;/li&gt;
+          &lt;li&gt;进度事件&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：可中断续跑&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A06&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-5&quot;&gt;
+          &lt;span&gt;A06 安全与防护&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-5&quot; hidden&gt;
+          &lt;li&gt;Prompt 注入防护&lt;/li&gt;
+          &lt;li&gt;工具权限最小化&lt;/li&gt;
+          &lt;li&gt;输出审核与脱敏&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：红队测试与防护&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A07&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-6&quot;&gt;
+          &lt;span&gt;A07 性能与成本&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-6&quot; hidden&gt;
+          &lt;li&gt;缓存&lt;/li&gt;
+          &lt;li&gt;模型路由&lt;/li&gt;
+          &lt;li&gt;限流、并发、降级&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：成本优化实验&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;A08&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;r-2-7&quot;&gt;
+          &lt;span&gt;A08 部署与上线&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;r-2-7&quot; hidden&gt;
+          &lt;li&gt;Docker 与密钥管理&lt;/li&gt;
+          &lt;li&gt;监控与告警&lt;/li&gt;
+          &lt;li&gt;CI/CD&lt;/li&gt;
+          &lt;li class=&quot;mm-task&quot;&gt;作业：部署到公网&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;毕业项目周：作品集交付（M4）&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;p class=&quot;sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;mm-panel-project&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;mm-tab-project&quot; hidden&gt;
+&lt;div class=&quot;mm&quot; data-map=&quot;project&quot; role=&quot;group&quot; aria-label=&quot;项目功能全景：Deep Research Agent 的八个模块和五个里程碑&quot;&gt;
+&lt;div class=&quot;mm-root&quot;&gt;
+  &lt;h2&gt;Deep Research Agent · 功能全景&lt;/h2&gt;
+  &lt;span class=&quot;mm-root-meta text-small&quot;&gt;从 Demo 到上线 · 标注了对应的课程&lt;/span&gt;
+&lt;/div&gt;
+&lt;ol class=&quot;mm-stages&quot;&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;里程碑&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;边学边做&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;M0 第 4 周 · 命令行 Agent&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;M1 第 6 周 · Web 版&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;M2 第 8 周 · 调研助手 v1&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;M3 第 10 周 · 多 Agent 版&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic mm-done&quot;&gt;
+        &lt;span class=&quot;mm-done-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;flag&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span&gt;M4 第 12 周 · 上线版&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;Agent 引擎&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;B03–B05 · A03–A05&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;Agent 循环&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-1-0&quot;&gt;
+          &lt;span&gt;Agent 循环&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-1-0&quot; hidden&gt;
+          &lt;li&gt;ReAct 循环&lt;/li&gt;
+          &lt;li&gt;工具注册与调用&lt;/li&gt;
+          &lt;li&gt;最大步数与错误兜底&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;上下文管理&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-1-1&quot;&gt;
+          &lt;span&gt;上下文管理&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-1-1&quot; hidden&gt;
+          &lt;li&gt;历史裁剪&lt;/li&gt;
+          &lt;li&gt;摘要压缩&lt;/li&gt;
+          &lt;li&gt;工具结果截断&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;规划与反思&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-1-2&quot;&gt;
+          &lt;span&gt;规划与反思&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-1-2&quot; hidden&gt;
+          &lt;li&gt;结构化的调研计划&lt;/li&gt;
+          &lt;li&gt;发现缺口后重新规划&lt;/li&gt;
+          &lt;li&gt;成稿后自查补漏&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;多 Agent 编排&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-1-3&quot;&gt;
+          &lt;span&gt;多 Agent 编排&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-1-3&quot; hidden&gt;
+          &lt;li&gt;规划、研究、撰写三个角色&lt;/li&gt;
+          &lt;li&gt;LangGraph 状态图&lt;/li&gt;
+          &lt;li&gt;并行研究子问题&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;状态管理&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-1-4&quot;&gt;
+          &lt;span&gt;状态管理&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-1-4&quot; hidden&gt;
+          &lt;li&gt;Checkpoint 断点续跑&lt;/li&gt;
+          &lt;li&gt;并发控制&lt;/li&gt;
+          &lt;li&gt;进度事件&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;工具&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;M04–M06&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;搜索&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-2-0&quot;&gt;
+          &lt;span&gt;搜索&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-2-0&quot; hidden&gt;
+          &lt;li&gt;网页搜索 API&lt;/li&gt;
+          &lt;li&gt;查询改写&lt;/li&gt;
+          &lt;li&gt;结果去重与筛选&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;读网页&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-2-1&quot;&gt;
+          &lt;span&gt;读网页&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-2-1&quot; hidden&gt;
+          &lt;li&gt;正文抽取&lt;/li&gt;
+          &lt;li&gt;清洗与长度截断&lt;/li&gt;
+          &lt;li&gt;失败重试&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;记笔记&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-2-2&quot;&gt;
+          &lt;span&gt;记笔记&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-2-2&quot; hidden&gt;
+          &lt;li&gt;要点记录&lt;/li&gt;
+          &lt;li&gt;引用编号&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;知识库检索&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-2-3&quot;&gt;
+          &lt;span&gt;知识库检索&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-2-3&quot; hidden&gt;
+          &lt;li&gt;Embedding&lt;/li&gt;
+          &lt;li&gt;分块与向量检索&lt;/li&gt;
+          &lt;li&gt;引用溯源&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;MCP 接入&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-2-4&quot;&gt;
+          &lt;span&gt;MCP 接入&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-2-4&quot; hidden&gt;
+          &lt;li&gt;把自有工具暴露成 MCP Server&lt;/li&gt;
+          &lt;li&gt;接入现成的 Server&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;后端服务&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;M02 · M07&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;API&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-3-0&quot;&gt;
+          &lt;span&gt;API&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-3-0&quot; hidden&gt;
+          &lt;li&gt;FastAPI 路由&lt;/li&gt;
+          &lt;li&gt;Pydantic 请求与响应模型&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;事件流&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-3-1&quot;&gt;
+          &lt;span&gt;事件流&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-3-1&quot; hidden&gt;
+          &lt;li&gt;SSE 事件设计&lt;/li&gt;
+          &lt;li&gt;客户端断开时取消&lt;/li&gt;
+          &lt;li&gt;超时&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;持久化&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-3-2&quot;&gt;
+          &lt;span&gt;持久化&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-3-2&quot; hidden&gt;
+          &lt;li&gt;会话与任务入库&lt;/li&gt;
+          &lt;li&gt;重启后恢复&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;审批&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-3-3&quot;&gt;
+          &lt;span&gt;审批&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-3-3&quot; hidden&gt;
+          &lt;li&gt;高危步骤执行前暂停&lt;/li&gt;
+          &lt;li&gt;用户确认后继续&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;前端体验&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;M03 · A05&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;运行时间线&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-4-0&quot;&gt;
+          &lt;span&gt;运行时间线&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-4-0&quot; hidden&gt;
+          &lt;li&gt;思考、工具调用、结果分步展示&lt;/li&gt;
+          &lt;li&gt;实时滚动跟随&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;内容渲染&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-4-1&quot;&gt;
+          &lt;span&gt;内容渲染&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-4-1&quot; hidden&gt;
+          &lt;li&gt;流式 Markdown&lt;/li&gt;
+          &lt;li&gt;代码高亮&lt;/li&gt;
+          &lt;li&gt;来源卡片&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;控制&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-4-2&quot;&gt;
+          &lt;span&gt;控制&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-4-2&quot; hidden&gt;
+          &lt;li&gt;中断与续跑&lt;/li&gt;
+          &lt;li&gt;重试&lt;/li&gt;
+          &lt;li&gt;审批弹窗&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;任务管理&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-4-3&quot;&gt;
+          &lt;span&gt;任务管理&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-4-3&quot; hidden&gt;
+          &lt;li&gt;历史任务&lt;/li&gt;
+          &lt;li&gt;报告导出&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;评估与可观测&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;B06 · A01–A02&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;评估&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-5-0&quot;&gt;
+          &lt;span&gt;评估&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-5-0&quot; hidden&gt;
+          &lt;li&gt;评估集&lt;/li&gt;
+          &lt;li&gt;任务成功率&lt;/li&gt;
+          &lt;li&gt;LLM-as-judge&lt;/li&gt;
+          &lt;li&gt;改前改后的回归对比&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;追踪&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-5-1&quot;&gt;
+          &lt;span&gt;追踪&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-5-1&quot; hidden&gt;
+          &lt;li&gt;每次任务的全链路 Trace&lt;/li&gt;
+          &lt;li&gt;Langfuse 看板&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;成本统计&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-5-2&quot;&gt;
+          &lt;span&gt;成本统计&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-5-2&quot; hidden&gt;
+          &lt;li&gt;Token 用量&lt;/li&gt;
+          &lt;li&gt;按任务拆分费用&lt;/li&gt;
+          &lt;li&gt;费用异常告警&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;安全&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;A06&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;注入防护&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-6-0&quot;&gt;
+          &lt;span&gt;注入防护&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-6-0&quot; hidden&gt;
+          &lt;li&gt;网页内容带来的间接注入&lt;/li&gt;
+          &lt;li&gt;数据与指令隔离&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;权限&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-6-1&quot;&gt;
+          &lt;span&gt;权限&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-6-1&quot; hidden&gt;
+          &lt;li&gt;工具白名单&lt;/li&gt;
+          &lt;li&gt;最小权限&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;内容安全&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-6-2&quot;&gt;
+          &lt;span&gt;内容安全&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-6-2&quot; hidden&gt;
+          &lt;li&gt;输出审核&lt;/li&gt;
+          &lt;li&gt;敏感信息脱敏&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;访问控制&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-6-3&quot;&gt;
+          &lt;span&gt;访问控制&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-6-3&quot; hidden&gt;
+          &lt;li&gt;登录&lt;/li&gt;
+          &lt;li&gt;用户配额&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;性能与成本&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;A07&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;缓存&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-7-0&quot;&gt;
+          &lt;span&gt;缓存&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-7-0&quot; hidden&gt;
+          &lt;li&gt;精确缓存&lt;/li&gt;
+          &lt;li&gt;语义缓存&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;模型路由&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-7-1&quot;&gt;
+          &lt;span&gt;模型路由&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-7-1&quot; hidden&gt;
+          &lt;li&gt;简单步骤用小模型&lt;/li&gt;
+          &lt;li&gt;综合撰写用大模型&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;流量控制&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-7-2&quot;&gt;
+          &lt;span&gt;流量控制&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-7-2&quot; hidden&gt;
+          &lt;li&gt;限流&lt;/li&gt;
+          &lt;li&gt;并发控制&lt;/li&gt;
+          &lt;li&gt;超时与降级&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;mm-stage&quot;&gt;
+    &lt;div class=&quot;mm-stage-node&quot;&gt;
+      &lt;span class=&quot;mm-stage-name&quot;&gt;部署&lt;/span&gt;
+      &lt;span class=&quot;mm-stage-meta text-small&quot;&gt;A08&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;mm-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;mm-topics&quot;&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;容器化&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-8-0&quot;&gt;
+          &lt;span&gt;容器化&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-8-0&quot; hidden&gt;
+          &lt;li&gt;Docker&lt;/li&gt;
+          &lt;li&gt;环境变量与密钥管理&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;数据库&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-8-1&quot;&gt;
+          &lt;span&gt;数据库&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-8-1&quot; hidden&gt;
+          &lt;li&gt;PostgreSQL 加 pgvector&lt;/li&gt;
+          &lt;li&gt;迁移&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;mm-topic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mm-toggle cursor-interaction&quot; data-topic=&quot;运维&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;j-8-2&quot;&gt;
+          &lt;span&gt;运维&lt;/span&gt;
+          &lt;span class=&quot;mm-caret&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;chevron-down&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;ul class=&quot;mm-items&quot; id=&quot;j-8-2&quot; hidden&gt;
+          &lt;li&gt;HTTPS&lt;/li&gt;
+          &lt;li&gt;监控与告警&lt;/li&gt;
+          &lt;li&gt;CI/CD&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;p class=&quot;sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&quot;mm-agent-plan&quot;);
+  if (!root) return;
+  const maps = [];
+
+  const readOpened = (state, key) =&gt; {
+    const opened = state &amp;&amp; state.modelContent &amp;&amp; state.modelContent.opened;
+    return opened &amp;&amp; Array.isArray(opened[key]) ? opened[key] : [];
+  };
+  const currentOpened = () =&gt; {
+    const state = window.zcode &amp;&amp; window.zcode.widgetState;
+    return (state &amp;&amp; state.modelContent &amp;&amp; state.modelContent.opened) || {};
+  };
+
+  for (const mapRoot of root.querySelectorAll(&quot;.mm[data-map]&quot;)) {
+    const key = mapRoot.dataset.map;
+    const toggles = Array.from(mapRoot.querySelectorAll(&quot;.mm-toggle&quot;));
+    const groups = Array.from(mapRoot.querySelectorAll(&quot;.mm-topics&quot;));
+    const live = mapRoot.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+
+    const render = (opened) =&gt; {
+      const active = new Set(opened);
+      for (const toggle of toggles) {
+        const expanded = active.has(toggle.dataset.topic);
+        const items = mapRoot.querySelector(&quot;#&quot; + toggle.getAttribute(&quot;aria-controls&quot;));
+        toggle.setAttribute(&quot;aria-expanded&quot;, String(expanded));
+        if (items) items.hidden = !expanded;
+      }
+    };
+    const markFirstColumn = () =&gt; {
+      for (const group of groups) {
+        const chips = Array.from(group.children);
+        let left = Infinity;
+        for (const chip of chips) left = Math.min(left, chip.offsetLeft);
+        for (const chip of chips) chip.classList.toggle(&quot;mm-first&quot;, chip.offsetLeft === left);
+      }
+    };
+    const openedNow = () =&gt;
+      toggles.filter((item) =&gt; item.getAttribute(&quot;aria-expanded&quot;) === &quot;true&quot;).map((item) =&gt; item.dataset.topic);
+
+    maps.push({ key, render, markFirstColumn });
+    render(readOpened(window.zcode &amp;&amp; window.zcode.widgetState, key));
+    markFirstColumn();
+    if (typeof ResizeObserver === &quot;function&quot;) {
+      new ResizeObserver(markFirstColumn).observe(mapRoot);
+    }
+
+    mapRoot.addEventListener(&quot;click&quot;, (event) =&gt; {
+      const toggle = event.target instanceof Element ? event.target.closest(&quot;.mm-toggle&quot;) : null;
+      if (!toggle || !mapRoot.contains(toggle)) return;
+      const expanded = toggle.getAttribute(&quot;aria-expanded&quot;) !== &quot;true&quot;;
+      const items = mapRoot.querySelector(&quot;#&quot; + toggle.getAttribute(&quot;aria-controls&quot;));
+      toggle.setAttribute(&quot;aria-expanded&quot;, String(expanded));
+      if (items) items.hidden = !expanded;
+      if (live) live.textContent = (expanded ? &quot;已展开：&quot; : &quot;已收起：&quot;) + (toggle.dataset.topic || &quot;&quot;);
+      if (window.zcode &amp;&amp; typeof window.zcode.setWidgetState === &quot;function&quot;) {
+        window.zcode
+          .setWidgetState({ modelContent: { opened: { ...currentOpened(), [key]: openedNow() } }, privateContent: null })
+          .catch(() =&gt; {});
+      }
+    });
+  }
+
+  root.addEventListener(&quot;click&quot;, (event) =&gt; {
+    const tab = event.target instanceof Element ? event.target.closest(&#x27;[role=&quot;tab&quot;]&#x27;) : null;
+    if (!tab) return;
+    // 切换标签页由宿主完成；等它切完、布局稳定后再重算连接线
+    requestAnimationFrame(() =&gt; {
+      for (const item of maps) item.markFirstColumn();
+    });
+  });
+
+  window.addEventListener(&quot;zcode:set_globals&quot;, (event) =&gt; {
+    const globals = event.detail &amp;&amp; event.detail.globals;
+    if (!globals || !Object.prototype.hasOwnProperty.call(globals, &quot;widgetState&quot;)) return;
+    for (const item of maps) item.render(readOpened(globals.widgetState, item.key));
+  });
+})();
+&lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;data:text/javascript;base64,IWZ1bmN0aW9uKHQsZSl7Im9iamVjdCI9PXR5cGVvZiBleHBvcnRzJiYidW5kZWZpbmVkIiE9dHlwZW9mIG1vZHVsZT9lKGV4cG9ydHMpOiJmdW5jdGlvbiI9PXR5cGVvZiBkZWZpbmUmJmRlZmluZS5hbWQ/ZGVmaW5lKFsiZXhwb3J0cyJdLGUpOmUoKHQ9InVuZGVmaW5lZCIhPXR5cGVvZiBnbG9iYWxUaGlzP2dsb2JhbFRoaXM6dHx8c2VsZikuRmxvYXRpbmdVSUNvcmU9e30pfSh0aGlzLChmdW5jdGlvbih0KXsidXNlIHN0cmljdCI7Y29uc3QgZT1bInRvcCIsInJpZ2h0IiwiYm90dG9tIiwibGVmdCJdLG49WyJzdGFydCIsImVuZCJdLGk9ZS5yZWR1Y2UoKCh0LGUpPT50LmNvbmNhdChlLGUrIi0iK25bMF0sZSsiLSIrblsxXSkpLFtdKSxvPU1hdGgubWluLHI9TWF0aC5tYXgsYT17bGVmdDoicmlnaHQiLHJpZ2h0OiJsZWZ0Iixib3R0b206InRvcCIsdG9wOiJib3R0b20ifSxsPXtzdGFydDoiZW5kIixlbmQ6InN0YXJ0In07ZnVuY3Rpb24gcyh0LGUsbil7cmV0dXJuIHIodCxvKGUsbikpfWZ1bmN0aW9uIGYodCxlKXtyZXR1cm4iZnVuY3Rpb24iPT10eXBlb2YgdD90KGUpOnR9ZnVuY3Rpb24gYyh0KXtyZXR1cm4gdC5zcGxpdCgiLSIpWzBdfWZ1bmN0aW9uIG0odCl7cmV0dXJuIHQuc3BsaXQoIi0iKVsxXX1mdW5jdGlvbiB1KHQpe3JldHVybiJ4Ij09PXQ/InkiOiJ4In1mdW5jdGlvbiBkKHQpe3JldHVybiJ5Ij09PXQ/ImhlaWdodCI6IndpZHRoIn1jb25zdCBnPW5ldyBTZXQoWyJ0b3AiLCJib3R0b20iXSk7ZnVuY3Rpb24gcCh0KXtyZXR1cm4gZy5oYXMoYyh0KSk/InkiOiJ4In1mdW5jdGlvbiBoKHQpe3JldHVybiB1KHAodCkpfWZ1bmN0aW9uIHkodCxlLG4pe3ZvaWQgMD09PW4mJihuPSExKTtjb25zdCBpPW0odCksbz1oKHQpLHI9ZChvKTtsZXQgYT0ieCI9PT1vP2k9PT0obj8iZW5kIjoic3RhcnQiKT8icmlnaHQiOiJsZWZ0Ijoic3RhcnQiPT09aT8iYm90dG9tIjoidG9wIjtyZXR1cm4gZS5yZWZlcmVuY2Vbcl0+ZS5mbG9hdGluZ1tyXSYmKGE9UChhKSksW2EsUChhKV19ZnVuY3Rpb24gdyh0KXtyZXR1cm4gdC5yZXBsYWNlKC9zdGFydHxlbmQvZywodD0+bFt0XSkpfWNvbnN0IHg9WyJsZWZ0IiwicmlnaHQiXSx2PVsicmlnaHQiLCJsZWZ0Il0sYj1bInRvcCIsImJvdHRvbSJdLEE9WyJib3R0b20iLCJ0b3AiXTtmdW5jdGlvbiBSKHQsZSxuLGkpe2NvbnN0IG89bSh0KTtsZXQgcj1mdW5jdGlvbih0LGUsbil7c3dpdGNoKHQpe2Nhc2UidG9wIjpjYXNlImJvdHRvbSI6cmV0dXJuIG4/ZT92Ong6ZT94OnY7Y2FzZSJsZWZ0IjpjYXNlInJpZ2h0IjpyZXR1cm4gZT9iOkE7ZGVmYXVsdDpyZXR1cm5bXX19KGModCksInN0YXJ0Ij09PW4saSk7cmV0dXJuIG8mJihyPXIubWFwKCh0PT50KyItIitvKSksZSYmKHI9ci5jb25jYXQoci5tYXAodykpKSkscn1mdW5jdGlvbiBQKHQpe3JldHVybiB0LnJlcGxhY2UoL2xlZnR8cmlnaHR8Ym90dG9tfHRvcC9nLCh0PT5hW3RdKSl9ZnVuY3Rpb24gRCh0KXtyZXR1cm4ibnVtYmVyIiE9dHlwZW9mIHQ/ZnVuY3Rpb24odCl7cmV0dXJue3RvcDowLHJpZ2h0OjAsYm90dG9tOjAsbGVmdDowLC4uLnR9fSh0KTp7dG9wOnQscmlnaHQ6dCxib3R0b206dCxsZWZ0OnR9fWZ1bmN0aW9uIFQodCl7Y29uc3R7eDplLHk6bix3aWR0aDppLGhlaWdodDpvfT10O3JldHVybnt3aWR0aDppLGhlaWdodDpvLHRvcDpuLGxlZnQ6ZSxyaWdodDplK2ksYm90dG9tOm4rbyx4OmUseTpufX1mdW5jdGlvbiBPKHQsZSxuKXtsZXR7cmVmZXJlbmNlOmksZmxvYXRpbmc6b309dDtjb25zdCByPXAoZSksYT1oKGUpLGw9ZChhKSxzPWMoZSksZj0ieSI9PT1yLHU9aS54K2kud2lkdGgvMi1vLndpZHRoLzIsZz1pLnkraS5oZWlnaHQvMi1vLmhlaWdodC8yLHk9aVtsXS8yLW9bbF0vMjtsZXQgdztzd2l0Y2gocyl7Y2FzZSJ0b3AiOnc9e3g6dSx5OmkueS1vLmhlaWdodH07YnJlYWs7Y2FzZSJib3R0b20iOnc9e3g6dSx5OmkueStpLmhlaWdodH07YnJlYWs7Y2FzZSJyaWdodCI6dz17eDppLngraS53aWR0aCx5Omd9O2JyZWFrO2Nhc2UibGVmdCI6dz17eDppLngtby53aWR0aCx5Omd9O2JyZWFrO2RlZmF1bHQ6dz17eDppLngseTppLnl9fXN3aXRjaChtKGUpKXtjYXNlInN0YXJ0Ijp3W2FdLT15KihuJiZmPy0xOjEpO2JyZWFrO2Nhc2UiZW5kIjp3W2FdKz15KihuJiZmPy0xOjEpfXJldHVybiB3fWFzeW5jIGZ1bmN0aW9uIEUodCxlKXt2YXIgbjt2b2lkIDA9PT1lJiYoZT17fSk7Y29uc3R7eDppLHk6byxwbGF0Zm9ybTpyLHJlY3RzOmEsZWxlbWVudHM6bCxzdHJhdGVneTpzfT10LHtib3VuZGFyeTpjPSJjbGlwcGluZ0FuY2VzdG9ycyIscm9vdEJvdW5kYXJ5Om09InZpZXdwb3J0IixlbGVtZW50Q29udGV4dDp1PSJmbG9hdGluZyIsYWx0Qm91bmRhcnk6ZD0hMSxwYWRkaW5nOmc9MH09ZihlLHQpLHA9RChnKSxoPWxbZD8iZmxvYXRpbmciPT09dT8icmVmZXJlbmNlIjoiZmxvYXRpbmciOnVdLHk9VChhd2FpdCByLmdldENsaXBwaW5nUmVjdCh7ZWxlbWVudDpudWxsPT0obj1hd2FpdChudWxsPT1yLmlzRWxlbWVudD92b2lkIDA6ci5pc0VsZW1lbnQoaCkpKXx8bj9oOmguY29udGV4dEVsZW1lbnR8fGF3YWl0KG51bGw9PXIuZ2V0RG9jdW1lbnRFbGVtZW50P3ZvaWQgMDpyLmdldERvY3VtZW50RWxlbWVudChsLmZsb2F0aW5nKSksYm91bmRhcnk6Yyxyb290Qm91bmRhcnk6bSxzdHJhdGVneTpzfSkpLHc9ImZsb2F0aW5nIj09PXU/e3g6aSx5Om8sd2lkdGg6YS5mbG9hdGluZy53aWR0aCxoZWlnaHQ6YS5mbG9hdGluZy5oZWlnaHR9OmEucmVmZXJlbmNlLHg9YXdhaXQobnVsbD09ci5nZXRPZmZzZXRQYXJlbnQ/dm9pZCAwOnIuZ2V0T2Zmc2V0UGFyZW50KGwuZmxvYXRpbmcpKSx2PWF3YWl0KG51bGw9PXIuaXNFbGVtZW50P3ZvaWQgMDpyLmlzRWxlbWVudCh4KSkmJmF3YWl0KG51bGw9PXIuZ2V0U2NhbGU/dm9pZCAwOnIuZ2V0U2NhbGUoeCkpfHx7eDoxLHk6MX0sYj1UKHIuY29udmVydE9mZnNldFBhcmVudFJlbGF0aXZlUmVjdFRvVmlld3BvcnRSZWxhdGl2ZVJlY3Q/YXdhaXQgci5jb252ZXJ0T2Zmc2V0UGFyZW50UmVsYXRpdmVSZWN0VG9WaWV3cG9ydFJlbGF0aXZlUmVjdCh7ZWxlbWVudHM6bCxyZWN0Oncsb2Zmc2V0UGFyZW50Ongsc3RyYXRlZ3k6c30pOncpO3JldHVybnt0b3A6KHkudG9wLWIudG9wK3AudG9wKS92LnksYm90dG9tOihiLmJvdHRvbS15LmJvdHRvbStwLmJvdHRvbSkvdi55LGxlZnQ6KHkubGVmdC1iLmxlZnQrcC5sZWZ0KS92LngscmlnaHQ6KGIucmlnaHQteS5yaWdodCtwLnJpZ2h0KS92Lnh9fWZ1bmN0aW9uIEwodCxlKXtyZXR1cm57dG9wOnQudG9wLWUuaGVpZ2h0LHJpZ2h0OnQucmlnaHQtZS53aWR0aCxib3R0b206dC5ib3R0b20tZS5oZWlnaHQsbGVmdDp0LmxlZnQtZS53aWR0aH19ZnVuY3Rpb24gayh0KXtyZXR1cm4gZS5zb21lKChlPT50W2VdPj0wKSl9ZnVuY3Rpb24gQyh0KXtjb25zdCBlPW8oLi4udC5tYXAoKHQ9PnQubGVmdCkpKSxuPW8oLi4udC5tYXAoKHQ9PnQudG9wKSkpO3JldHVybnt4OmUseTpuLHdpZHRoOnIoLi4udC5tYXAoKHQ9PnQucmlnaHQpKSktZSxoZWlnaHQ6ciguLi50Lm1hcCgodD0+dC5ib3R0b20pKSktbn19Y29uc3QgUz1uZXcgU2V0KFsibGVmdCIsInRvcCJdKTt0LmFycm93PXQ9Pih7bmFtZToiYXJyb3ciLG9wdGlvbnM6dCxhc3luYyBmbihlKXtjb25zdHt4Om4seTppLHBsYWNlbWVudDpyLHJlY3RzOmEscGxhdGZvcm06bCxlbGVtZW50czpjLG1pZGRsZXdhcmVEYXRhOnV9PWUse2VsZW1lbnQ6ZyxwYWRkaW5nOnA9MH09Zih0LGUpfHx7fTtpZihudWxsPT1nKXJldHVybnt9O2NvbnN0IHk9RChwKSx3PXt4Om4seTppfSx4PWgociksdj1kKHgpLGI9YXdhaXQgbC5nZXREaW1lbnNpb25zKGcpLEE9InkiPT09eCxSPUE/InRvcCI6ImxlZnQiLFA9QT8iYm90dG9tIjoicmlnaHQiLFQ9QT8iY2xpZW50SGVpZ2h0IjoiY2xpZW50V2lkdGgiLE89YS5yZWZlcmVuY2Vbdl0rYS5yZWZlcmVuY2VbeF0td1t4XS1hLmZsb2F0aW5nW3ZdLEU9d1t4XS1hLnJlZmVyZW5jZVt4XSxMPWF3YWl0KG51bGw9PWwuZ2V0T2Zmc2V0UGFyZW50P3ZvaWQgMDpsLmdldE9mZnNldFBhcmVudChnKSk7bGV0IGs9TD9MW1RdOjA7ayYmYXdhaXQobnVsbD09bC5pc0VsZW1lbnQ/dm9pZCAwOmwuaXNFbGVtZW50KEwpKXx8KGs9Yy5mbG9hdGluZ1tUXXx8YS5mbG9hdGluZ1t2XSk7Y29uc3QgQz1PLzItRS8yLFM9ay8yLWJbdl0vMi0xLEI9byh5W1JdLFMpLEg9byh5W1BdLFMpLEY9QixqPWstYlt2XS1ILHo9ay8yLWJbdl0vMitDLE09cyhGLHosaiksVj0hdS5hcnJvdyYmbnVsbCE9bShyKSYmeiE9PU0mJmEucmVmZXJlbmNlW3ZdLzItKHo8Rj9COkgpLWJbdl0vMjwwLFc9Vj96PEY/ei1GOnotajowO3JldHVybntbeF06d1t4XStXLGRhdGE6e1t4XTpNLGNlbnRlck9mZnNldDp6LU0tVywuLi5WJiZ7YWxpZ25tZW50T2Zmc2V0Old9fSxyZXNldDpWfX19KSx0LmF1dG9QbGFjZW1lbnQ9ZnVuY3Rpb24odCl7cmV0dXJuIHZvaWQgMD09PXQmJih0PXt9KSx7bmFtZToiYXV0b1BsYWNlbWVudCIsb3B0aW9uczp0LGFzeW5jIGZuKGUpe3ZhciBuLG8scjtjb25zdHtyZWN0czphLG1pZGRsZXdhcmVEYXRhOmwscGxhY2VtZW50OnMscGxhdGZvcm06dSxlbGVtZW50czpkfT1lLHtjcm9zc0F4aXM6Zz0hMSxhbGlnbm1lbnQ6cCxhbGxvd2VkUGxhY2VtZW50czpoPWksYXV0b0FsaWdubWVudDp4PSEwLC4uLnZ9PWYodCxlKSxiPXZvaWQgMCE9PXB8fGg9PT1pP2Z1bmN0aW9uKHQsZSxuKXtyZXR1cm4odD9bLi4ubi5maWx0ZXIoKGU9Pm0oZSk9PT10KSksLi4ubi5maWx0ZXIoKGU9Pm0oZSkhPT10KSldOm4uZmlsdGVyKCh0PT5jKHQpPT09dCkpKS5maWx0ZXIoKG49PiF0fHxtKG4pPT09dHx8ISFlJiZ3KG4pIT09bikpfShwfHxudWxsLHgsaCk6aCxBPWF3YWl0IEUoZSx2KSxSPShudWxsPT0obj1sLmF1dG9QbGFjZW1lbnQpP3ZvaWQgMDpuLmluZGV4KXx8MCxQPWJbUl07aWYobnVsbD09UClyZXR1cm57fTtjb25zdCBEPXkoUCxhLGF3YWl0KG51bGw9PXUuaXNSVEw/dm9pZCAwOnUuaXNSVEwoZC5mbG9hdGluZykpKTtpZihzIT09UClyZXR1cm57cmVzZXQ6e3BsYWNlbWVudDpiWzBdfX07Y29uc3QgVD1bQVtjKFApXSxBW0RbMF1dLEFbRFsxXV1dLE89Wy4uLihudWxsPT0obz1sLmF1dG9QbGFjZW1lbnQpP3ZvaWQgMDpvLm92ZXJmbG93cyl8fFtdLHtwbGFjZW1lbnQ6UCxvdmVyZmxvd3M6VH1dLEw9YltSKzFdO2lmKEwpcmV0dXJue2RhdGE6e2luZGV4OlIrMSxvdmVyZmxvd3M6T30scmVzZXQ6e3BsYWNlbWVudDpMfX07Y29uc3Qgaz1PLm1hcCgodD0+e2NvbnN0IGU9bSh0LnBsYWNlbWVudCk7cmV0dXJuW3QucGxhY2VtZW50LGUmJmc/dC5vdmVyZmxvd3Muc2xpY2UoMCwyKS5yZWR1Y2UoKCh0LGUpPT50K2UpLDApOnQub3ZlcmZsb3dzWzBdLHQub3ZlcmZsb3dzXX0pKS5zb3J0KCgodCxlKT0+dFsxXS1lWzFdKSksQz0obnVsbD09KHI9ay5maWx0ZXIoKHQ9PnRbMl0uc2xpY2UoMCxtKHRbMF0pPzI6MykuZXZlcnkoKHQ9PnQ8PTApKSkpWzBdKT92b2lkIDA6clswXSl8fGtbMF1bMF07cmV0dXJuIEMhPT1zP3tkYXRhOntpbmRleDpSKzEsb3ZlcmZsb3dzOk99LHJlc2V0OntwbGFjZW1lbnQ6Q319Ont9fX19LHQuY29tcHV0ZVBvc2l0aW9uPWFzeW5jKHQsZSxuKT0+e2NvbnN0e3BsYWNlbWVudDppPSJib3R0b20iLHN0cmF0ZWd5Om89ImFic29sdXRlIixtaWRkbGV3YXJlOnI9W10scGxhdGZvcm06YX09bixsPXIuZmlsdGVyKEJvb2xlYW4pLHM9YXdhaXQobnVsbD09YS5pc1JUTD92b2lkIDA6YS5pc1JUTChlKSk7bGV0IGY9YXdhaXQgYS5nZXRFbGVtZW50UmVjdHMoe3JlZmVyZW5jZTp0LGZsb2F0aW5nOmUsc3RyYXRlZ3k6b30pLHt4OmMseTptfT1PKGYsaSxzKSx1PWksZD17fSxnPTA7Zm9yKGxldCBuPTA7bjxsLmxlbmd0aDtuKyspe2NvbnN0e25hbWU6cixmbjpwfT1sW25dLHt4OmgseTp5LGRhdGE6dyxyZXNldDp4fT1hd2FpdCBwKHt4OmMseTptLGluaXRpYWxQbGFjZW1lbnQ6aSxwbGFjZW1lbnQ6dSxzdHJhdGVneTpvLG1pZGRsZXdhcmVEYXRhOmQscmVjdHM6ZixwbGF0Zm9ybTphLGVsZW1lbnRzOntyZWZlcmVuY2U6dCxmbG9hdGluZzplfX0pO2M9bnVsbCE9aD9oOmMsbT1udWxsIT15P3k6bSxkPXsuLi5kLFtyXTp7Li4uZFtyXSwuLi53fX0seCYmZzw9NTAmJihnKyssIm9iamVjdCI9PXR5cGVvZiB4JiYoeC5wbGFjZW1lbnQmJih1PXgucGxhY2VtZW50KSx4LnJlY3RzJiYoZj0hMD09PXgucmVjdHM/YXdhaXQgYS5nZXRFbGVtZW50UmVjdHMoe3JlZmVyZW5jZTp0LGZsb2F0aW5nOmUsc3RyYXRlZ3k6b30pOngucmVjdHMpLCh7eDpjLHk6bX09TyhmLHUscykpKSxuPS0xKX1yZXR1cm57eDpjLHk6bSxwbGFjZW1lbnQ6dSxzdHJhdGVneTpvLG1pZGRsZXdhcmVEYXRhOmR9fSx0LmRldGVjdE92ZXJmbG93PUUsdC5mbGlwPWZ1bmN0aW9uKHQpe3JldHVybiB2b2lkIDA9PT10JiYodD17fSkse25hbWU6ImZsaXAiLG9wdGlvbnM6dCxhc3luYyBmbihlKXt2YXIgbixpO2NvbnN0e3BsYWNlbWVudDpvLG1pZGRsZXdhcmVEYXRhOnIscmVjdHM6YSxpbml0aWFsUGxhY2VtZW50OmwscGxhdGZvcm06cyxlbGVtZW50czptfT1lLHttYWluQXhpczp1PSEwLGNyb3NzQXhpczpkPSEwLGZhbGxiYWNrUGxhY2VtZW50czpnLGZhbGxiYWNrU3RyYXRlZ3k6aD0iYmVzdEZpdCIsZmFsbGJhY2tBeGlzU2lkZURpcmVjdGlvbjp4PSJub25lIixmbGlwQWxpZ25tZW50OnY9ITAsLi4uYn09Zih0LGUpO2lmKG51bGwhPShuPXIuYXJyb3cpJiZuLmFsaWdubWVudE9mZnNldClyZXR1cm57fTtjb25zdCBBPWMobyksRD1wKGwpLFQ9YyhsKT09PWwsTz1hd2FpdChudWxsPT1zLmlzUlRMP3ZvaWQgMDpzLmlzUlRMKG0uZmxvYXRpbmcpKSxMPWd8fChUfHwhdj9bUChsKV06ZnVuY3Rpb24odCl7Y29uc3QgZT1QKHQpO3JldHVyblt3KHQpLGUsdyhlKV19KGwpKSxrPSJub25lIiE9PXg7IWcmJmsmJkwucHVzaCguLi5SKGwsdix4LE8pKTtjb25zdCBDPVtsLC4uLkxdLFM9YXdhaXQgRShlLGIpLEI9W107bGV0IEg9KG51bGw9PShpPXIuZmxpcCk/dm9pZCAwOmkub3ZlcmZsb3dzKXx8W107aWYodSYmQi5wdXNoKFNbQV0pLGQpe2NvbnN0IHQ9eShvLGEsTyk7Qi5wdXNoKFNbdFswXV0sU1t0WzFdXSl9aWYoSD1bLi4uSCx7cGxhY2VtZW50Om8sb3ZlcmZsb3dzOkJ9XSwhQi5ldmVyeSgodD0+dDw9MCkpKXt2YXIgRixqO2NvbnN0IHQ9KChudWxsPT0oRj1yLmZsaXApP3ZvaWQgMDpGLmluZGV4KXx8MCkrMSxlPUNbdF07aWYoZSl7aWYoISgiYWxpZ25tZW50Ij09PWQmJkQhPT1wKGUpKXx8SC5ldmVyeSgodD0+cCh0LnBsYWNlbWVudCkhPT1EfHx0Lm92ZXJmbG93c1swXT4wKSkpcmV0dXJue2RhdGE6e2luZGV4OnQsb3ZlcmZsb3dzOkh9LHJlc2V0OntwbGFjZW1lbnQ6ZX19fWxldCBuPW51bGw9PShqPUguZmlsdGVyKCh0PT50Lm92ZXJmbG93c1swXTw9MCkpLnNvcnQoKCh0LGUpPT50Lm92ZXJmbG93c1sxXS1lLm92ZXJmbG93c1sxXSkpWzBdKT92b2lkIDA6ai5wbGFjZW1lbnQ7aWYoIW4pc3dpdGNoKGgpe2Nhc2UiYmVzdEZpdCI6e3ZhciB6O2NvbnN0IHQ9bnVsbD09KHo9SC5maWx0ZXIoKHQ9PntpZihrKXtjb25zdCBlPXAodC5wbGFjZW1lbnQpO3JldHVybiBlPT09RHx8InkiPT09ZX1yZXR1cm4hMH0pKS5tYXAoKHQ9Plt0LnBsYWNlbWVudCx0Lm92ZXJmbG93cy5maWx0ZXIoKHQ9PnQ+MCkpLnJlZHVjZSgoKHQsZSk9PnQrZSksMCldKSkuc29ydCgoKHQsZSk9PnRbMV0tZVsxXSkpWzBdKT92b2lkIDA6elswXTt0JiYobj10KTticmVha31jYXNlImluaXRpYWxQbGFjZW1lbnQiOm49bH1pZihvIT09bilyZXR1cm57cmVzZXQ6e3BsYWNlbWVudDpufX19cmV0dXJue319fX0sdC5oaWRlPWZ1bmN0aW9uKHQpe3JldHVybiB2b2lkIDA9PT10JiYodD17fSkse25hbWU6ImhpZGUiLG9wdGlvbnM6dCxhc3luYyBmbihlKXtjb25zdHtyZWN0czpufT1lLHtzdHJhdGVneTppPSJyZWZlcmVuY2VIaWRkZW4iLC4uLm99PWYodCxlKTtzd2l0Y2goaSl7Y2FzZSJyZWZlcmVuY2VIaWRkZW4iOntjb25zdCB0PUwoYXdhaXQgRShlLHsuLi5vLGVsZW1lbnRDb250ZXh0OiJyZWZlcmVuY2UifSksbi5yZWZlcmVuY2UpO3JldHVybntkYXRhOntyZWZlcmVuY2VIaWRkZW5PZmZzZXRzOnQscmVmZXJlbmNlSGlkZGVuOmsodCl9fX1jYXNlImVzY2FwZWQiOntjb25zdCB0PUwoYXdhaXQgRShlLHsuLi5vLGFsdEJvdW5kYXJ5OiEwfSksbi5mbG9hdGluZyk7cmV0dXJue2RhdGE6e2VzY2FwZWRPZmZzZXRzOnQsZXNjYXBlZDprKHQpfX19ZGVmYXVsdDpyZXR1cm57fX19fX0sdC5pbmxpbmU9ZnVuY3Rpb24odCl7cmV0dXJuIHZvaWQgMD09PXQmJih0PXt9KSx7bmFtZToiaW5saW5lIixvcHRpb25zOnQsYXN5bmMgZm4oZSl7Y29uc3R7cGxhY2VtZW50Om4sZWxlbWVudHM6aSxyZWN0czphLHBsYXRmb3JtOmwsc3RyYXRlZ3k6c309ZSx7cGFkZGluZzptPTIseDp1LHk6ZH09Zih0LGUpLGc9QXJyYXkuZnJvbShhd2FpdChudWxsPT1sLmdldENsaWVudFJlY3RzP3ZvaWQgMDpsLmdldENsaWVudFJlY3RzKGkucmVmZXJlbmNlKSl8fFtdKSxoPWZ1bmN0aW9uKHQpe2NvbnN0IGU9dC5zbGljZSgpLnNvcnQoKCh0LGUpPT50LnktZS55KSksbj1bXTtsZXQgaT1udWxsO2ZvcihsZXQgdD0wO3Q8ZS5sZW5ndGg7dCsrKXtjb25zdCBvPWVbdF07IWl8fG8ueS1pLnk+aS5oZWlnaHQvMj9uLnB1c2goW29dKTpuW24ubGVuZ3RoLTFdLnB1c2gobyksaT1vfXJldHVybiBuLm1hcCgodD0+VChDKHQpKSkpfShnKSx5PVQoQyhnKSksdz1EKG0pO2NvbnN0IHg9YXdhaXQgbC5nZXRFbGVtZW50UmVjdHMoe3JlZmVyZW5jZTp7Z2V0Qm91bmRpbmdDbGllbnRSZWN0OmZ1bmN0aW9uKCl7aWYoMj09PWgubGVuZ3RoJiZoWzBdLmxlZnQ+aFsxXS5yaWdodCYmbnVsbCE9dSYmbnVsbCE9ZClyZXR1cm4gaC5maW5kKCh0PT51PnQubGVmdC13LmxlZnQmJnU8dC5yaWdodCt3LnJpZ2h0JiZkPnQudG9wLXcudG9wJiZkPHQuYm90dG9tK3cuYm90dG9tKSl8fHk7aWYoaC5sZW5ndGg+PTIpe2lmKCJ5Ij09PXAobikpe2NvbnN0IHQ9aFswXSxlPWhbaC5sZW5ndGgtMV0saT0idG9wIj09PWMobiksbz10LnRvcCxyPWUuYm90dG9tLGE9aT90LmxlZnQ6ZS5sZWZ0LGw9aT90LnJpZ2h0OmUucmlnaHQ7cmV0dXJue3RvcDpvLGJvdHRvbTpyLGxlZnQ6YSxyaWdodDpsLHdpZHRoOmwtYSxoZWlnaHQ6ci1vLHg6YSx5Om99fWNvbnN0IHQ9ImxlZnQiPT09YyhuKSxlPXIoLi4uaC5tYXAoKHQ9PnQucmlnaHQpKSksaT1vKC4uLmgubWFwKCh0PT50LmxlZnQpKSksYT1oLmZpbHRlcigobj0+dD9uLmxlZnQ9PT1pOm4ucmlnaHQ9PT1lKSksbD1hWzBdLnRvcCxzPWFbYS5sZW5ndGgtMV0uYm90dG9tO3JldHVybnt0b3A6bCxib3R0b206cyxsZWZ0OmkscmlnaHQ6ZSx3aWR0aDplLWksaGVpZ2h0OnMtbCx4OmkseTpsfX1yZXR1cm4geX19LGZsb2F0aW5nOmkuZmxvYXRpbmcsc3RyYXRlZ3k6c30pO3JldHVybiBhLnJlZmVyZW5jZS54IT09eC5yZWZlcmVuY2UueHx8YS5yZWZlcmVuY2UueSE9PXgucmVmZXJlbmNlLnl8fGEucmVmZXJlbmNlLndpZHRoIT09eC5yZWZlcmVuY2Uud2lkdGh8fGEucmVmZXJlbmNlLmhlaWdodCE9PXgucmVmZXJlbmNlLmhlaWdodD97cmVzZXQ6e3JlY3RzOnh9fTp7fX19fSx0LmxpbWl0U2hpZnQ9ZnVuY3Rpb24odCl7cmV0dXJuIHZvaWQgMD09PXQmJih0PXt9KSx7b3B0aW9uczp0LGZuKGUpe2NvbnN0e3g6bix5OmkscGxhY2VtZW50Om8scmVjdHM6cixtaWRkbGV3YXJlRGF0YTphfT1lLHtvZmZzZXQ6bD0wLG1haW5BeGlzOnM9ITAsY3Jvc3NBeGlzOm09ITB9PWYodCxlKSxkPXt4Om4seTppfSxnPXAobyksaD11KGcpO2xldCB5PWRbaF0sdz1kW2ddO2NvbnN0IHg9ZihsLGUpLHY9Im51bWJlciI9PXR5cGVvZiB4P3ttYWluQXhpczp4LGNyb3NzQXhpczowfTp7bWFpbkF4aXM6MCxjcm9zc0F4aXM6MCwuLi54fTtpZihzKXtjb25zdCB0PSJ5Ij09PWg/ImhlaWdodCI6IndpZHRoIixlPXIucmVmZXJlbmNlW2hdLXIuZmxvYXRpbmdbdF0rdi5tYWluQXhpcyxuPXIucmVmZXJlbmNlW2hdK3IucmVmZXJlbmNlW3RdLXYubWFpbkF4aXM7eTxlP3k9ZTp5Pm4mJih5PW4pfWlmKG0pe3ZhciBiLEE7Y29uc3QgdD0ieSI9PT1oPyJ3aWR0aCI6ImhlaWdodCIsZT1TLmhhcyhjKG8pKSxuPXIucmVmZXJlbmNlW2ddLXIuZmxvYXRpbmdbdF0rKGUmJihudWxsPT0oYj1hLm9mZnNldCk/dm9pZCAwOmJbZ10pfHwwKSsoZT8wOnYuY3Jvc3NBeGlzKSxpPXIucmVmZXJlbmNlW2ddK3IucmVmZXJlbmNlW3RdKyhlPzA6KG51bGw9PShBPWEub2Zmc2V0KT92b2lkIDA6QVtnXSl8fDApLShlP3YuY3Jvc3NBeGlzOjApO3c8bj93PW46dz5pJiYodz1pKX1yZXR1cm57W2hdOnksW2ddOnd9fX19LHQub2Zmc2V0PWZ1bmN0aW9uKHQpe3JldHVybiB2b2lkIDA9PT10JiYodD0wKSx7bmFtZToib2Zmc2V0IixvcHRpb25zOnQsYXN5bmMgZm4oZSl7dmFyIG4saTtjb25zdHt4Om8seTpyLHBsYWNlbWVudDphLG1pZGRsZXdhcmVEYXRhOmx9PWUscz1hd2FpdCBhc3luYyBmdW5jdGlvbih0LGUpe2NvbnN0e3BsYWNlbWVudDpuLHBsYXRmb3JtOmksZWxlbWVudHM6b309dCxyPWF3YWl0KG51bGw9PWkuaXNSVEw/dm9pZCAwOmkuaXNSVEwoby5mbG9hdGluZykpLGE9YyhuKSxsPW0obikscz0ieSI9PT1wKG4pLHU9Uy5oYXMoYSk/LTE6MSxkPXImJnM/LTE6MSxnPWYoZSx0KTtsZXR7bWFpbkF4aXM6aCxjcm9zc0F4aXM6eSxhbGlnbm1lbnRBeGlzOnd9PSJudW1iZXIiPT10eXBlb2YgZz97bWFpbkF4aXM6Zyxjcm9zc0F4aXM6MCxhbGlnbm1lbnRBeGlzOm51bGx9OnttYWluQXhpczpnLm1haW5BeGlzfHwwLGNyb3NzQXhpczpnLmNyb3NzQXhpc3x8MCxhbGlnbm1lbnRBeGlzOmcuYWxpZ25tZW50QXhpc307cmV0dXJuIGwmJiJudW1iZXIiPT10eXBlb2YgdyYmKHk9ImVuZCI9PT1sPy0xKnc6dykscz97eDp5KmQseTpoKnV9Ont4OmgqdSx5OnkqZH19KGUsdCk7cmV0dXJuIGE9PT0obnVsbD09KG49bC5vZmZzZXQpP3ZvaWQgMDpuLnBsYWNlbWVudCkmJm51bGwhPShpPWwuYXJyb3cpJiZpLmFsaWdubWVudE9mZnNldD97fTp7eDpvK3MueCx5OnIrcy55LGRhdGE6ey4uLnMscGxhY2VtZW50OmF9fX19fSx0LnJlY3RUb0NsaWVudFJlY3Q9VCx0LnNoaWZ0PWZ1bmN0aW9uKHQpe3JldHVybiB2b2lkIDA9PT10JiYodD17fSkse25hbWU6InNoaWZ0IixvcHRpb25zOnQsYXN5bmMgZm4oZSl7Y29uc3R7eDpuLHk6aSxwbGFjZW1lbnQ6b309ZSx7bWFpbkF4aXM6cj0hMCxjcm9zc0F4aXM6YT0hMSxsaW1pdGVyOmw9e2ZuOnQ9PntsZXR7eDplLHk6bn09dDtyZXR1cm57eDplLHk6bn19fSwuLi5tfT1mKHQsZSksZD17eDpuLHk6aX0sZz1hd2FpdCBFKGUsbSksaD1wKGMobykpLHk9dShoKTtsZXQgdz1kW3ldLHg9ZFtoXTtpZihyKXtjb25zdCB0PSJ5Ij09PXk/ImJvdHRvbSI6InJpZ2h0Ijt3PXModytnWyJ5Ij09PXk/InRvcCI6ImxlZnQiXSx3LHctZ1t0XSl9aWYoYSl7Y29uc3QgdD0ieSI9PT1oPyJib3R0b20iOiJyaWdodCI7eD1zKHgrZ1sieSI9PT1oPyJ0b3AiOiJsZWZ0Il0seCx4LWdbdF0pfWNvbnN0IHY9bC5mbih7Li4uZSxbeV06dyxbaF06eH0pO3JldHVybnsuLi52LGRhdGE6e3g6di54LW4seTp2LnktaSxlbmFibGVkOntbeV06cixbaF06YX19fX19fSx0LnNpemU9ZnVuY3Rpb24odCl7cmV0dXJuIHZvaWQgMD09PXQmJih0PXt9KSx7bmFtZToic2l6ZSIsb3B0aW9uczp0LGFzeW5jIGZuKGUpe3ZhciBuLGk7Y29uc3R7cGxhY2VtZW50OmEscmVjdHM6bCxwbGF0Zm9ybTpzLGVsZW1lbnRzOnV9PWUse2FwcGx5OmQ9KCk9Pnt9LC4uLmd9PWYodCxlKSxoPWF3YWl0IEUoZSxnKSx5PWMoYSksdz1tKGEpLHg9InkiPT09cChhKSx7d2lkdGg6dixoZWlnaHQ6Yn09bC5mbG9hdGluZztsZXQgQSxSOyJ0b3AiPT09eXx8ImJvdHRvbSI9PT15PyhBPXksUj13PT09KGF3YWl0KG51bGw9PXMuaXNSVEw/dm9pZCAwOnMuaXNSVEwodS5mbG9hdGluZykpPyJzdGFydCI6ImVuZCIpPyJsZWZ0IjoicmlnaHQiKTooUj15LEE9ImVuZCI9PT13PyJ0b3AiOiJib3R0b20iKTtjb25zdCBQPWItaC50b3AtaC5ib3R0b20sRD12LWgubGVmdC1oLnJpZ2h0LFQ9byhiLWhbQV0sUCksTz1vKHYtaFtSXSxEKSxMPSFlLm1pZGRsZXdhcmVEYXRhLnNoaWZ0O2xldCBrPVQsQz1PO2lmKG51bGwhPShuPWUubWlkZGxld2FyZURhdGEuc2hpZnQpJiZuLmVuYWJsZWQueCYmKEM9RCksbnVsbCE9KGk9ZS5taWRkbGV3YXJlRGF0YS5zaGlmdCkmJmkuZW5hYmxlZC55JiYoaz1QKSxMJiYhdyl7Y29uc3QgdD1yKGgubGVmdCwwKSxlPXIoaC5yaWdodCwwKSxuPXIoaC50b3AsMCksaT1yKGguYm90dG9tLDApO3g/Qz12LTIqKDAhPT10fHwwIT09ZT90K2U6cihoLmxlZnQsaC5yaWdodCkpOms9Yi0yKigwIT09bnx8MCE9PWk/bitpOnIoaC50b3AsaC5ib3R0b20pKX1hd2FpdCBkKHsuLi5lLGF2YWlsYWJsZVdpZHRoOkMsYXZhaWxhYmxlSGVpZ2h0Omt9KTtjb25zdCBTPWF3YWl0IHMuZ2V0RGltZW5zaW9ucyh1LmZsb2F0aW5nKTtyZXR1cm4gdiE9PVMud2lkdGh8fGIhPT1TLmhlaWdodD97cmVzZXQ6e3JlY3RzOiEwfX06e319fX19KSk7Cg==&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;data:text/javascript;base64,IWZ1bmN0aW9uKHQsZSl7Im9iamVjdCI9PXR5cGVvZiBleHBvcnRzJiYidW5kZWZpbmVkIiE9dHlwZW9mIG1vZHVsZT9lKGV4cG9ydHMscmVxdWlyZSgiQGZsb2F0aW5nLXVpL2NvcmUiKSk6ImZ1bmN0aW9uIj09dHlwZW9mIGRlZmluZSYmZGVmaW5lLmFtZD9kZWZpbmUoWyJleHBvcnRzIiwiQGZsb2F0aW5nLXVpL2NvcmUiXSxlKTplKCh0PSJ1bmRlZmluZWQiIT10eXBlb2YgZ2xvYmFsVGhpcz9nbG9iYWxUaGlzOnR8fHNlbGYpLkZsb2F0aW5nVUlET009e30sdC5GbG9hdGluZ1VJQ29yZSl9KHRoaXMsKGZ1bmN0aW9uKHQsZSl7InVzZSBzdHJpY3QiO2NvbnN0IG49TWF0aC5taW4sbz1NYXRoLm1heCxpPU1hdGgucm91bmQscj1NYXRoLmZsb29yLGM9dD0+KHt4OnQseTp0fSk7ZnVuY3Rpb24gbCgpe3JldHVybiJ1bmRlZmluZWQiIT10eXBlb2Ygd2luZG93fWZ1bmN0aW9uIHModCl7cmV0dXJuIGEodCk/KHQubm9kZU5hbWV8fCIiKS50b0xvd2VyQ2FzZSgpOiIjZG9jdW1lbnQifWZ1bmN0aW9uIGYodCl7dmFyIGU7cmV0dXJuKG51bGw9PXR8fG51bGw9PShlPXQub3duZXJEb2N1bWVudCk/dm9pZCAwOmUuZGVmYXVsdFZpZXcpfHx3aW5kb3d9ZnVuY3Rpb24gdSh0KXt2YXIgZTtyZXR1cm4gbnVsbD09KGU9KGEodCk/dC5vd25lckRvY3VtZW50OnQuZG9jdW1lbnQpfHx3aW5kb3cuZG9jdW1lbnQpP3ZvaWQgMDplLmRvY3VtZW50RWxlbWVudH1mdW5jdGlvbiBhKHQpe3JldHVybiEhbCgpJiYodCBpbnN0YW5jZW9mIE5vZGV8fHQgaW5zdGFuY2VvZiBmKHQpLk5vZGUpfWZ1bmN0aW9uIGQodCl7cmV0dXJuISFsKCkmJih0IGluc3RhbmNlb2YgRWxlbWVudHx8dCBpbnN0YW5jZW9mIGYodCkuRWxlbWVudCl9ZnVuY3Rpb24gaCh0KXtyZXR1cm4hIWwoKSYmKHQgaW5zdGFuY2VvZiBIVE1MRWxlbWVudHx8dCBpbnN0YW5jZW9mIGYodCkuSFRNTEVsZW1lbnQpfWZ1bmN0aW9uIHAodCl7cmV0dXJuISghbCgpfHwidW5kZWZpbmVkIj09dHlwZW9mIFNoYWRvd1Jvb3QpJiYodCBpbnN0YW5jZW9mIFNoYWRvd1Jvb3R8fHQgaW5zdGFuY2VvZiBmKHQpLlNoYWRvd1Jvb3QpfWNvbnN0IGc9bmV3IFNldChbImlubGluZSIsImNvbnRlbnRzIl0pO2Z1bmN0aW9uIG0odCl7Y29uc3R7b3ZlcmZsb3c6ZSxvdmVyZmxvd1g6bixvdmVyZmxvd1k6byxkaXNwbGF5Oml9PUUodCk7cmV0dXJuL2F1dG98c2Nyb2xsfG92ZXJsYXl8aGlkZGVufGNsaXAvLnRlc3QoZStvK24pJiYhZy5oYXMoaSl9Y29uc3QgeT1uZXcgU2V0KFsidGFibGUiLCJ0ZCIsInRoIl0pO2Z1bmN0aW9uIHcodCl7cmV0dXJuIHkuaGFzKHModCkpfWNvbnN0IHg9WyI6cG9wb3Zlci1vcGVuIiwiOm1vZGFsIl07ZnVuY3Rpb24gdih0KXtyZXR1cm4geC5zb21lKChlPT57dHJ5e3JldHVybiB0Lm1hdGNoZXMoZSl9Y2F0Y2godCl7cmV0dXJuITF9fSkpfWNvbnN0IGI9WyJ0cmFuc2Zvcm0iLCJ0cmFuc2xhdGUiLCJzY2FsZSIsInJvdGF0ZSIsInBlcnNwZWN0aXZlIl0sVD1bInRyYW5zZm9ybSIsInRyYW5zbGF0ZSIsInNjYWxlIiwicm90YXRlIiwicGVyc3BlY3RpdmUiLCJmaWx0ZXIiXSxMPVsicGFpbnQiLCJsYXlvdXQiLCJzdHJpY3QiLCJjb250ZW50Il07ZnVuY3Rpb24gUih0KXtjb25zdCBlPVMoKSxuPWQodCk/RSh0KTp0O3JldHVybiBiLnNvbWUoKHQ9PiEhblt0XSYmIm5vbmUiIT09blt0XSkpfHwhIW4uY29udGFpbmVyVHlwZSYmIm5vcm1hbCIhPT1uLmNvbnRhaW5lclR5cGV8fCFlJiYhIW4uYmFja2Ryb3BGaWx0ZXImJiJub25lIiE9PW4uYmFja2Ryb3BGaWx0ZXJ8fCFlJiYhIW4uZmlsdGVyJiYibm9uZSIhPT1uLmZpbHRlcnx8VC5zb21lKCh0PT4obi53aWxsQ2hhbmdlfHwiIikuaW5jbHVkZXModCkpKXx8TC5zb21lKCh0PT4obi5jb250YWlufHwiIikuaW5jbHVkZXModCkpKX1mdW5jdGlvbiBTKCl7cmV0dXJuISgidW5kZWZpbmVkIj09dHlwZW9mIENTU3x8IUNTUy5zdXBwb3J0cykmJkNTUy5zdXBwb3J0cygiLXdlYmtpdC1iYWNrZHJvcC1maWx0ZXIiLCJub25lIil9Y29uc3QgQz1uZXcgU2V0KFsiaHRtbCIsImJvZHkiLCIjZG9jdW1lbnQiXSk7ZnVuY3Rpb24gRih0KXtyZXR1cm4gQy5oYXMocyh0KSl9ZnVuY3Rpb24gRSh0KXtyZXR1cm4gZih0KS5nZXRDb21wdXRlZFN0eWxlKHQpfWZ1bmN0aW9uIE8odCl7cmV0dXJuIGQodCk/e3Njcm9sbExlZnQ6dC5zY3JvbGxMZWZ0LHNjcm9sbFRvcDp0LnNjcm9sbFRvcH06e3Njcm9sbExlZnQ6dC5zY3JvbGxYLHNjcm9sbFRvcDp0LnNjcm9sbFl9fWZ1bmN0aW9uIEQodCl7aWYoImh0bWwiPT09cyh0KSlyZXR1cm4gdDtjb25zdCBlPXQuYXNzaWduZWRTbG90fHx0LnBhcmVudE5vZGV8fHAodCkmJnQuaG9zdHx8dSh0KTtyZXR1cm4gcChlKT9lLmhvc3Q6ZX1mdW5jdGlvbiBXKHQpe2NvbnN0IGU9RCh0KTtyZXR1cm4gRihlKT90Lm93bmVyRG9jdW1lbnQ/dC5vd25lckRvY3VtZW50LmJvZHk6dC5ib2R5OmgoZSkmJm0oZSk/ZTpXKGUpfWZ1bmN0aW9uIE0odCxlLG4pe3ZhciBvO3ZvaWQgMD09PWUmJihlPVtdKSx2b2lkIDA9PT1uJiYobj0hMCk7Y29uc3QgaT1XKHQpLHI9aT09PShudWxsPT0obz10Lm93bmVyRG9jdW1lbnQpP3ZvaWQgMDpvLmJvZHkpLGM9ZihpKTtpZihyKXtjb25zdCB0PUgoYyk7cmV0dXJuIGUuY29uY2F0KGMsYy52aXN1YWxWaWV3cG9ydHx8W10sbShpKT9pOltdLHQmJm4/TSh0KTpbXSl9cmV0dXJuIGUuY29uY2F0KGksTShpLFtdLG4pKX1mdW5jdGlvbiBIKHQpe3JldHVybiB0LnBhcmVudCYmT2JqZWN0LmdldFByb3RvdHlwZU9mKHQucGFyZW50KT90LmZyYW1lRWxlbWVudDpudWxsfWZ1bmN0aW9uIFAodCl7Y29uc3QgZT1FKHQpO2xldCBuPXBhcnNlRmxvYXQoZS53aWR0aCl8fDAsbz1wYXJzZUZsb2F0KGUuaGVpZ2h0KXx8MDtjb25zdCByPWgodCksYz1yP3Qub2Zmc2V0V2lkdGg6bixsPXI/dC5vZmZzZXRIZWlnaHQ6byxzPWkobikhPT1jfHxpKG8pIT09bDtyZXR1cm4gcyYmKG49YyxvPWwpLHt3aWR0aDpuLGhlaWdodDpvLCQ6c319ZnVuY3Rpb24geih0KXtyZXR1cm4gZCh0KT90OnQuY29udGV4dEVsZW1lbnR9ZnVuY3Rpb24gQSh0KXtjb25zdCBlPXoodCk7aWYoIWgoZSkpcmV0dXJuIGMoMSk7Y29uc3Qgbj1lLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLHt3aWR0aDpvLGhlaWdodDpyLCQ6bH09UChlKTtsZXQgcz0obD9pKG4ud2lkdGgpOm4ud2lkdGgpL28sZj0obD9pKG4uaGVpZ2h0KTpuLmhlaWdodCkvcjtyZXR1cm4gcyYmTnVtYmVyLmlzRmluaXRlKHMpfHwocz0xKSxmJiZOdW1iZXIuaXNGaW5pdGUoZil8fChmPTEpLHt4OnMseTpmfX1jb25zdCBCPWMoMCk7ZnVuY3Rpb24gVih0KXtjb25zdCBlPWYodCk7cmV0dXJuIFMoKSYmZS52aXN1YWxWaWV3cG9ydD97eDplLnZpc3VhbFZpZXdwb3J0Lm9mZnNldExlZnQseTplLnZpc3VhbFZpZXdwb3J0Lm9mZnNldFRvcH06Qn1mdW5jdGlvbiBOKHQsbixvLGkpe3ZvaWQgMD09PW4mJihuPSExKSx2b2lkIDA9PT1vJiYobz0hMSk7Y29uc3Qgcj10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLGw9eih0KTtsZXQgcz1jKDEpO24mJihpP2QoaSkmJihzPUEoaSkpOnM9QSh0KSk7Y29uc3QgdT1mdW5jdGlvbih0LGUsbil7cmV0dXJuIHZvaWQgMD09PWUmJihlPSExKSwhKCFufHxlJiZuIT09Zih0KSkmJmV9KGwsbyxpKT9WKGwpOmMoMCk7bGV0IGE9KHIubGVmdCt1LngpL3MueCxoPShyLnRvcCt1LnkpL3MueSxwPXIud2lkdGgvcy54LGc9ci5oZWlnaHQvcy55O2lmKGwpe2NvbnN0IHQ9ZihsKSxlPWkmJmQoaSk/ZihpKTppO2xldCBuPXQsbz1IKG4pO2Zvcig7byYmaSYmZSE9PW47KXtjb25zdCB0PUEobyksZT1vLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLGk9RShvKSxyPWUubGVmdCsoby5jbGllbnRMZWZ0K3BhcnNlRmxvYXQoaS5wYWRkaW5nTGVmdCkpKnQueCxjPWUudG9wKyhvLmNsaWVudFRvcCtwYXJzZUZsb2F0KGkucGFkZGluZ1RvcCkpKnQueTthKj10LngsaCo9dC55LHAqPXQueCxnKj10LnksYSs9cixoKz1jLG49ZihvKSxvPUgobil9fXJldHVybiBlLnJlY3RUb0NsaWVudFJlY3Qoe3dpZHRoOnAsaGVpZ2h0OmcseDphLHk6aH0pfWZ1bmN0aW9uIEkodCxlKXtjb25zdCBuPU8odCkuc2Nyb2xsTGVmdDtyZXR1cm4gZT9lLmxlZnQrbjpOKHUodCkpLmxlZnQrbn1mdW5jdGlvbiBrKHQsZSl7Y29uc3Qgbj10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO3JldHVybnt4Om4ubGVmdCtlLnNjcm9sbExlZnQtSSh0LG4pLHk6bi50b3ArZS5zY3JvbGxUb3B9fWNvbnN0IHE9bmV3IFNldChbImFic29sdXRlIiwiZml4ZWQiXSk7ZnVuY3Rpb24gVSh0LG4saSl7bGV0IHI7aWYoInZpZXdwb3J0Ij09PW4pcj1mdW5jdGlvbih0LGUpe2NvbnN0IG49Zih0KSxvPXUodCksaT1uLnZpc3VhbFZpZXdwb3J0O2xldCByPW8uY2xpZW50V2lkdGgsYz1vLmNsaWVudEhlaWdodCxsPTAscz0wO2lmKGkpe3I9aS53aWR0aCxjPWkuaGVpZ2h0O2NvbnN0IHQ9UygpOyghdHx8dCYmImZpeGVkIj09PWUpJiYobD1pLm9mZnNldExlZnQscz1pLm9mZnNldFRvcCl9Y29uc3QgYT1JKG8pO2lmKGE8PTApe2NvbnN0IHQ9by5vd25lckRvY3VtZW50LGU9dC5ib2R5LG49Z2V0Q29tcHV0ZWRTdHlsZShlKSxpPSJDU1MxQ29tcGF0Ij09PXQuY29tcGF0TW9kZSYmcGFyc2VGbG9hdChuLm1hcmdpbkxlZnQpK3BhcnNlRmxvYXQobi5tYXJnaW5SaWdodCl8fDAsYz1NYXRoLmFicyhvLmNsaWVudFdpZHRoLWUuY2xpZW50V2lkdGgtaSk7Yzw9MjUmJihyLT1jKX1lbHNlIGE8PTI1JiYocis9YSk7cmV0dXJue3dpZHRoOnIsaGVpZ2h0OmMseDpsLHk6c319KHQsaSk7ZWxzZSBpZigiZG9jdW1lbnQiPT09bilyPWZ1bmN0aW9uKHQpe2NvbnN0IGU9dSh0KSxuPU8odCksaT10Lm93bmVyRG9jdW1lbnQuYm9keSxyPW8oZS5zY3JvbGxXaWR0aCxlLmNsaWVudFdpZHRoLGkuc2Nyb2xsV2lkdGgsaS5jbGllbnRXaWR0aCksYz1vKGUuc2Nyb2xsSGVpZ2h0LGUuY2xpZW50SGVpZ2h0LGkuc2Nyb2xsSGVpZ2h0LGkuY2xpZW50SGVpZ2h0KTtsZXQgbD0tbi5zY3JvbGxMZWZ0K0kodCk7Y29uc3Qgcz0tbi5zY3JvbGxUb3A7cmV0dXJuInJ0bCI9PT1FKGkpLmRpcmVjdGlvbiYmKGwrPW8oZS5jbGllbnRXaWR0aCxpLmNsaWVudFdpZHRoKS1yKSx7d2lkdGg6cixoZWlnaHQ6Yyx4OmwseTpzfX0odSh0KSk7ZWxzZSBpZihkKG4pKXI9ZnVuY3Rpb24odCxlKXtjb25zdCBuPU4odCwhMCwiZml4ZWQiPT09ZSksbz1uLnRvcCt0LmNsaWVudFRvcCxpPW4ubGVmdCt0LmNsaWVudExlZnQscj1oKHQpP0EodCk6YygxKTtyZXR1cm57d2lkdGg6dC5jbGllbnRXaWR0aCpyLngsaGVpZ2h0OnQuY2xpZW50SGVpZ2h0KnIueSx4Omkqci54LHk6bypyLnl9fShuLGkpO2Vsc2V7Y29uc3QgZT1WKHQpO3I9e3g6bi54LWUueCx5Om4ueS1lLnksd2lkdGg6bi53aWR0aCxoZWlnaHQ6bi5oZWlnaHR9fXJldHVybiBlLnJlY3RUb0NsaWVudFJlY3Qocil9ZnVuY3Rpb24gaih0LGUpe2NvbnN0IG49RCh0KTtyZXR1cm4hKG49PT1lfHwhZChuKXx8RihuKSkmJigiZml4ZWQiPT09RShuKS5wb3NpdGlvbnx8aihuLGUpKX1mdW5jdGlvbiBYKHQsZSxuKXtjb25zdCBvPWgoZSksaT11KGUpLHI9ImZpeGVkIj09PW4sbD1OKHQsITAscixlKTtsZXQgZj17c2Nyb2xsTGVmdDowLHNjcm9sbFRvcDowfTtjb25zdCBhPWMoMCk7ZnVuY3Rpb24gZCgpe2EueD1JKGkpfWlmKG98fCFvJiYhcilpZigoImJvZHkiIT09cyhlKXx8bShpKSkmJihmPU8oZSkpLG8pe2NvbnN0IHQ9TihlLCEwLHIsZSk7YS54PXQueCtlLmNsaWVudExlZnQsYS55PXQueStlLmNsaWVudFRvcH1lbHNlIGkmJmQoKTtyJiYhbyYmaSYmZCgpO2NvbnN0IHA9IWl8fG98fHI/YygwKTprKGksZik7cmV0dXJue3g6bC5sZWZ0K2Yuc2Nyb2xsTGVmdC1hLngtcC54LHk6bC50b3ArZi5zY3JvbGxUb3AtYS55LXAueSx3aWR0aDpsLndpZHRoLGhlaWdodDpsLmhlaWdodH19ZnVuY3Rpb24gWSh0KXtyZXR1cm4ic3RhdGljIj09PUUodCkucG9zaXRpb259ZnVuY3Rpb24gJCh0LGUpe2lmKCFoKHQpfHwiZml4ZWQiPT09RSh0KS5wb3NpdGlvbilyZXR1cm4gbnVsbDtpZihlKXJldHVybiBlKHQpO2xldCBuPXQub2Zmc2V0UGFyZW50O3JldHVybiB1KHQpPT09biYmKG49bi5vd25lckRvY3VtZW50LmJvZHkpLG59ZnVuY3Rpb24gXyh0LGUpe2NvbnN0IG49Zih0KTtpZih2KHQpKXJldHVybiBuO2lmKCFoKHQpKXtsZXQgZT1EKHQpO2Zvcig7ZSYmIUYoZSk7KXtpZihkKGUpJiYhWShlKSlyZXR1cm4gZTtlPUQoZSl9cmV0dXJuIG59bGV0IG89JCh0LGUpO2Zvcig7byYmdyhvKSYmWShvKTspbz0kKG8sZSk7cmV0dXJuIG8mJkYobykmJlkobykmJiFSKG8pP246b3x8ZnVuY3Rpb24odCl7bGV0IGU9RCh0KTtmb3IoO2goZSkmJiFGKGUpOyl7aWYoUihlKSlyZXR1cm4gZTtpZih2KGUpKXJldHVybiBudWxsO2U9RChlKX1yZXR1cm4gbnVsbH0odCl8fG59Y29uc3QgRz17Y29udmVydE9mZnNldFBhcmVudFJlbGF0aXZlUmVjdFRvVmlld3BvcnRSZWxhdGl2ZVJlY3Q6ZnVuY3Rpb24odCl7bGV0e2VsZW1lbnRzOmUscmVjdDpuLG9mZnNldFBhcmVudDpvLHN0cmF0ZWd5Oml9PXQ7Y29uc3Qgcj0iZml4ZWQiPT09aSxsPXUobyksZj0hIWUmJnYoZS5mbG9hdGluZyk7aWYobz09PWx8fGYmJnIpcmV0dXJuIG47bGV0IGE9e3Njcm9sbExlZnQ6MCxzY3JvbGxUb3A6MH0sZD1jKDEpO2NvbnN0IHA9YygwKSxnPWgobyk7aWYoKGd8fCFnJiYhcikmJigoImJvZHkiIT09cyhvKXx8bShsKSkmJihhPU8obykpLGgobykpKXtjb25zdCB0PU4obyk7ZD1BKG8pLHAueD10Lngrby5jbGllbnRMZWZ0LHAueT10Lnkrby5jbGllbnRUb3B9Y29uc3QgeT0hbHx8Z3x8cj9jKDApOmsobCxhKTtyZXR1cm57d2lkdGg6bi53aWR0aCpkLngsaGVpZ2h0Om4uaGVpZ2h0KmQueSx4Om4ueCpkLngtYS5zY3JvbGxMZWZ0KmQueCtwLngreS54LHk6bi55KmQueS1hLnNjcm9sbFRvcCpkLnkrcC55K3kueX19LGdldERvY3VtZW50RWxlbWVudDp1LGdldENsaXBwaW5nUmVjdDpmdW5jdGlvbih0KXtsZXR7ZWxlbWVudDplLGJvdW5kYXJ5Omkscm9vdEJvdW5kYXJ5OnIsc3RyYXRlZ3k6Y309dDtjb25zdCBsPVsuLi4iY2xpcHBpbmdBbmNlc3RvcnMiPT09aT92KGUpP1tdOmZ1bmN0aW9uKHQsZSl7Y29uc3Qgbj1lLmdldCh0KTtpZihuKXJldHVybiBuO2xldCBvPU0odCxbXSwhMSkuZmlsdGVyKCh0PT5kKHQpJiYiYm9keSIhPT1zKHQpKSksaT1udWxsO2NvbnN0IHI9ImZpeGVkIj09PUUodCkucG9zaXRpb247bGV0IGM9cj9EKHQpOnQ7Zm9yKDtkKGMpJiYhRihjKTspe2NvbnN0IGU9RShjKSxuPVIoYyk7bnx8ImZpeGVkIiE9PWUucG9zaXRpb258fChpPW51bGwpLChyPyFuJiYhaTohbiYmInN0YXRpYyI9PT1lLnBvc2l0aW9uJiZpJiZxLmhhcyhpLnBvc2l0aW9uKXx8bShjKSYmIW4mJmoodCxjKSk/bz1vLmZpbHRlcigodD0+dCE9PWMpKTppPWUsYz1EKGMpfXJldHVybiBlLnNldCh0LG8pLG99KGUsdGhpcy5fYyk6W10uY29uY2F0KGkpLHJdLGY9bFswXSx1PWwucmVkdWNlKCgodCxpKT0+e2NvbnN0IHI9VShlLGksYyk7cmV0dXJuIHQudG9wPW8oci50b3AsdC50b3ApLHQucmlnaHQ9bihyLnJpZ2h0LHQucmlnaHQpLHQuYm90dG9tPW4oci5ib3R0b20sdC5ib3R0b20pLHQubGVmdD1vKHIubGVmdCx0LmxlZnQpLHR9KSxVKGUsZixjKSk7cmV0dXJue3dpZHRoOnUucmlnaHQtdS5sZWZ0LGhlaWdodDp1LmJvdHRvbS11LnRvcCx4OnUubGVmdCx5OnUudG9wfX0sZ2V0T2Zmc2V0UGFyZW50Ol8sZ2V0RWxlbWVudFJlY3RzOmFzeW5jIGZ1bmN0aW9uKHQpe2NvbnN0IGU9dGhpcy5nZXRPZmZzZXRQYXJlbnR8fF8sbj10aGlzLmdldERpbWVuc2lvbnMsbz1hd2FpdCBuKHQuZmxvYXRpbmcpO3JldHVybntyZWZlcmVuY2U6WCh0LnJlZmVyZW5jZSxhd2FpdCBlKHQuZmxvYXRpbmcpLHQuc3RyYXRlZ3kpLGZsb2F0aW5nOnt4OjAseTowLHdpZHRoOm8ud2lkdGgsaGVpZ2h0Om8uaGVpZ2h0fX19LGdldENsaWVudFJlY3RzOmZ1bmN0aW9uKHQpe3JldHVybiBBcnJheS5mcm9tKHQuZ2V0Q2xpZW50UmVjdHMoKSl9LGdldERpbWVuc2lvbnM6ZnVuY3Rpb24odCl7Y29uc3R7d2lkdGg6ZSxoZWlnaHQ6bn09UCh0KTtyZXR1cm57d2lkdGg6ZSxoZWlnaHQ6bn19LGdldFNjYWxlOkEsaXNFbGVtZW50OmQsaXNSVEw6ZnVuY3Rpb24odCl7cmV0dXJuInJ0bCI9PT1FKHQpLmRpcmVjdGlvbn19O2Z1bmN0aW9uIEoodCxlKXtyZXR1cm4gdC54PT09ZS54JiZ0Lnk9PT1lLnkmJnQud2lkdGg9PT1lLndpZHRoJiZ0LmhlaWdodD09PWUuaGVpZ2h0fWNvbnN0IEs9ZS5kZXRlY3RPdmVyZmxvdyxRPWUub2Zmc2V0LFo9ZS5hdXRvUGxhY2VtZW50LHR0PWUuc2hpZnQsZXQ9ZS5mbGlwLG50PWUuc2l6ZSxvdD1lLmhpZGUsaXQ9ZS5hcnJvdyxydD1lLmlubGluZSxjdD1lLmxpbWl0U2hpZnQ7dC5hcnJvdz1pdCx0LmF1dG9QbGFjZW1lbnQ9Wix0LmF1dG9VcGRhdGU9ZnVuY3Rpb24odCxlLGksYyl7dm9pZCAwPT09YyYmKGM9e30pO2NvbnN0e2FuY2VzdG9yU2Nyb2xsOmw9ITAsYW5jZXN0b3JSZXNpemU6cz0hMCxlbGVtZW50UmVzaXplOmY9ImZ1bmN0aW9uIj09dHlwZW9mIFJlc2l6ZU9ic2VydmVyLGxheW91dFNoaWZ0OmE9ImZ1bmN0aW9uIj09dHlwZW9mIEludGVyc2VjdGlvbk9ic2VydmVyLGFuaW1hdGlvbkZyYW1lOmQ9ITF9PWMsaD16KHQpLHA9bHx8cz9bLi4uaD9NKGgpOltdLC4uLk0oZSldOltdO3AuZm9yRWFjaCgodD0+e2wmJnQuYWRkRXZlbnRMaXN0ZW5lcigic2Nyb2xsIixpLHtwYXNzaXZlOiEwfSkscyYmdC5hZGRFdmVudExpc3RlbmVyKCJyZXNpemUiLGkpfSkpO2NvbnN0IGc9aCYmYT9mdW5jdGlvbih0LGUpe2xldCBpLGM9bnVsbDtjb25zdCBsPXUodCk7ZnVuY3Rpb24gcygpe3ZhciB0O2NsZWFyVGltZW91dChpKSxudWxsPT0odD1jKXx8dC5kaXNjb25uZWN0KCksYz1udWxsfXJldHVybiBmdW5jdGlvbiBmKHUsYSl7dm9pZCAwPT09dSYmKHU9ITEpLHZvaWQgMD09PWEmJihhPTEpLHMoKTtjb25zdCBkPXQuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCkse2xlZnQ6aCx0b3A6cCx3aWR0aDpnLGhlaWdodDptfT1kO2lmKHV8fGUoKSwhZ3x8IW0pcmV0dXJuO2NvbnN0IHk9e3Jvb3RNYXJnaW46LXIocCkrInB4ICIrLXIobC5jbGllbnRXaWR0aC0oaCtnKSkrInB4ICIrLXIobC5jbGllbnRIZWlnaHQtKHArbSkpKyJweCAiKy1yKGgpKyJweCIsdGhyZXNob2xkOm8oMCxuKDEsYSkpfHwxfTtsZXQgdz0hMDtmdW5jdGlvbiB4KGUpe2NvbnN0IG49ZVswXS5pbnRlcnNlY3Rpb25SYXRpbztpZihuIT09YSl7aWYoIXcpcmV0dXJuIGYoKTtuP2YoITEsbik6aT1zZXRUaW1lb3V0KCgoKT0+e2YoITEsMWUtNyl9KSwxZTMpfTEhPT1ufHxKKGQsdC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKSl8fGYoKSx3PSExfXRyeXtjPW5ldyBJbnRlcnNlY3Rpb25PYnNlcnZlcih4LHsuLi55LHJvb3Q6bC5vd25lckRvY3VtZW50fSl9Y2F0Y2godCl7Yz1uZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoeCx5KX1jLm9ic2VydmUodCl9KCEwKSxzfShoLGkpOm51bGw7bGV0IG0seT0tMSx3PW51bGw7ZiYmKHc9bmV3IFJlc2l6ZU9ic2VydmVyKCh0PT57bGV0W25dPXQ7biYmbi50YXJnZXQ9PT1oJiZ3JiYody51bm9ic2VydmUoZSksY2FuY2VsQW5pbWF0aW9uRnJhbWUoeSkseT1yZXF1ZXN0QW5pbWF0aW9uRnJhbWUoKCgpPT57dmFyIHQ7bnVsbD09KHQ9dyl8fHQub2JzZXJ2ZShlKX0pKSksaSgpfSkpLGgmJiFkJiZ3Lm9ic2VydmUoaCksdy5vYnNlcnZlKGUpKTtsZXQgeD1kP04odCk6bnVsbDtyZXR1cm4gZCYmZnVuY3Rpb24gZSgpe2NvbnN0IG49Tih0KTt4JiYhSih4LG4pJiZpKCk7eD1uLG09cmVxdWVzdEFuaW1hdGlvbkZyYW1lKGUpfSgpLGkoKSwoKT0+e3ZhciB0O3AuZm9yRWFjaCgodD0+e2wmJnQucmVtb3ZlRXZlbnRMaXN0ZW5lcigic2Nyb2xsIixpKSxzJiZ0LnJlbW92ZUV2ZW50TGlzdGVuZXIoInJlc2l6ZSIsaSl9KSksbnVsbD09Z3x8ZygpLG51bGw9PSh0PXcpfHx0LmRpc2Nvbm5lY3QoKSx3PW51bGwsZCYmY2FuY2VsQW5pbWF0aW9uRnJhbWUobSl9fSx0LmNvbXB1dGVQb3NpdGlvbj0odCxuLG8pPT57Y29uc3QgaT1uZXcgTWFwLHI9e3BsYXRmb3JtOkcsLi4ub30sYz17Li4uci5wbGF0Zm9ybSxfYzppfTtyZXR1cm4gZS5jb21wdXRlUG9zaXRpb24odCxuLHsuLi5yLHBsYXRmb3JtOmN9KX0sdC5kZXRlY3RPdmVyZmxvdz1LLHQuZmxpcD1ldCx0LmdldE92ZXJmbG93QW5jZXN0b3JzPU0sdC5oaWRlPW90LHQuaW5saW5lPXJ0LHQubGltaXRTaGlmdD1jdCx0Lm9mZnNldD1RLHQucGxhdGZvcm09Ryx0LnNoaWZ0PXR0LHQuc2l6ZT1udH0pKTsK&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `zcode-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;zcode-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;zcode-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/zcode/zcode/blob/master/zcode/zcode-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          summary.focus();
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;zcode-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;zcode-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<script>(() => {
+  const frame = document.getElementById("zcode-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  let viewportHeight = globalThis.innerHeight;
+  const storageKey = `zcode:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError("Widget state must be a JSON object of at most 16 KiB");
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state && (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(storedState, (_key, /** @type {unknown} */ value) => {
+      if (typeof value === "number" && !Number.isFinite(value)) {
+        throw new TypeError("Widget state must contain finite numbers");
+      }
+      return value;
+    });
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError("Widget state must be a JSON object of at most 16 KiB");
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height === "number" &&
+        Number.isFinite(height) &&
+        height >= 0 &&
+        height <= 10_000
+      ) {
+        frame.style.height = Math.ceil(height) + "px";
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(globalThis.scrollY + frame.getBoundingClientRect().top + top),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (typeof prompt !== "string" || globalThis.navigator.userActivation?.isActive !== true) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!Number.isFinite(height) || height <= viewportHeight) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage({ type: "zcode-visualization-initialize" }, "*", [
+        channel.port2,
+      ]);
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  frame.srcdoc = srcdoc.replace(
+    '<script type="application/json" id="zcode-visualization-widget-state">__ZCODE_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="zcode-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

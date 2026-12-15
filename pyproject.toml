@@ -1,0 +1,24 @@
+[project]
+name = "agentkit"
+version = "0.1.0"
+description = "Agent 应用开发学习仓库：一边学一边亲手写出的 mini Agent 工具包"
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=1.50",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
