@@ -1,5 +1,8 @@
 """作业 B03 的自测。
 
+前 19 个只测你自己的代码，不需要模型。最后一个直接连 .env 里配置的真实模型：
+把你的注册表交给模型，走完一次完整的工具调用回合。
+
 运行：
     uv run pytest lessons/01-basic/03-tool-calling -q
 """
@@ -11,7 +14,7 @@ from datetime import date
 from typing import Annotated
 
 import pytest
-from agentkit.models import ToolCall
+from agentkit.models import Message, OpenAIChatModel, ToolCall, assistant_message
 
 from exercise_b03 import Tool, ToolRegistry, tool_schema
 
@@ -211,3 +214,35 @@ def test_call_runs_a_tool_call() -> None:
     registry.register(add)
     call = ToolCall(id="call_1", name="add", arguments='{"a": 20, "b": 22}')
     assert json.loads(registry.call(call)) == 42
+
+
+# ---------- 真实模型端到端：下面这个测试会真实调用模型 ----------
+
+
+def test_registry_works_with_the_real_model() -> None:
+    """真实模型 + 你的注册表，走完一次工具调用回合（对照 demo 02 的六步）。"""
+    registry = ToolRegistry()
+    registry.register(get_weather)
+    registry.register(add)
+    # 先确认说明书生成对了，再去调用模型
+    tools = registry.to_openai_tools()
+    assert [tool["function"]["name"] for tool in tools] == ["get_weather", "add"]
+
+    model = OpenAIChatModel.from_env()
+    messages: list[Message] = [{"role": "user", "content": "北京今天天气怎么样？"}]
+
+    # 第 1、2 步：模型看到说明书，决定调用 get_weather
+    turn = model.complete(messages, tools=tools)
+    assert turn.wants_tools, f"模型没有调用工具，而是直接回答了：{turn.content}"
+    assert turn.tool_calls[0].name == "get_weather"
+
+    # 第 3 到 5 步：你的程序执行工具，结果用 tool 消息回传
+    messages.append(assistant_message(turn))
+    for call in turn.tool_calls:
+        result = registry.call(call)
+        assert not result.startswith("错误"), result
+        messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+
+    # 第 6 步：模型根据工具结果作答
+    final = model.complete(messages)
+    assert "晴" in final.content, f"模型的最终回答里没有工具查到的天气（工具结果里是\"晴\"），它回答的是：{final.content}"

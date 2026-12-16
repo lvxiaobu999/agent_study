@@ -1,7 +1,12 @@
-"""作业 B02 的自测。
+"""作业 B02 的自测：前 7 个只测你自己的代码，后 4 个直接连 .env 里配置的真实模型。
 
 运行：
     uv run pytest lessons/01-basic/02-prompt-and-structured-output -q
+
+真实模型的措辞无法预测，连"第一次输出合不合格"都无法预测。所以后 4 个测试里，前 3 个
+（关于重试的三条要求）把解析这一步换成了由测试控制的版本，只断言"发给模型什么、调用了几次"；
+最后一个不替换任何东西，检查你的提示词和解析在真实模型上确实能跑通（允许重试）。
+为了看见"发给了模型什么"，测试用 RecordingClient 包住真实客户端（相当于前端的 jest.spyOn）。
 """
 
 from __future__ import annotations
@@ -9,8 +14,10 @@ from __future__ import annotations
 import json
 
 import pytest
-from agentkit.testing import ScriptedModel
+from agentkit.config import get_client, get_settings
+from agentkit.testing import RecordingClient
 
+import exercise_b02
 from exercise_b02 import ExtractResult, OutputParseError, build_extraction_prompt, extract, parse_extraction
 
 TEXT = "新版首页加载快了很多，就是暗色模式下按钮看不清。"
@@ -79,30 +86,71 @@ def test_schema_violations_are_parse_errors() -> None:
             parse_extraction(json.dumps(bad, ensure_ascii=False))
 
 
-def test_extract_succeeds_on_the_first_try() -> None:
-    model = ScriptedModel([valid_json()])
-    result = extract(model, TEXT)
-    assert result.summary == VALID["summary"]
-    assert model.call_count == 1
-    assert "\n".join(str(m["content"]) for m in model.calls[0]).find(TEXT) >= 0
+# ---------- extract：下面四个测试会真实调用模型 ----------
 
 
-def test_extract_retries_and_tells_the_model_what_went_wrong() -> None:
-    model = ScriptedModel(["这不是JSON，只是一段话。", valid_json()])
-    result = extract(model, TEXT, max_retries=2)
-    assert result.confidence == pytest.approx(0.86)
-    assert model.call_count == 2
-    first_call, second_call = model.calls
-    # 原来的提示词原样保留，后面追加：模型上一次的坏输出，再追加一条让它改正的消息
-    follow_up = second_call[len(first_call) :]
-    assert second_call[: len(first_call)] == first_call
-    assert follow_up[0] == {"role": "assistant", "content": "这不是JSON，只是一段话。"}
+def real_model() -> tuple[RecordingClient, str]:
+    """一个连着真实模型、并且会记录每次请求的客户端，以及模型名。"""
+    return RecordingClient(get_client()), get_settings().model
+
+
+def accept(reply: str) -> ExtractResult:
+    """不解析，直接把模型的回复当成合格的。前三个测试只关心调用了几次、追加了什么消息。"""
+    return ExtractResult.model_validate(VALID)
+
+
+def test_extract_succeeds_on_the_first_try(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, model = real_model()
+    # 真实模型的第一次输出不一定合格（不合格时会怎样，是下一个测试的事）。所以这里让解析
+    # 一拿到回复就算成功，测的才是你的代码：成功时不会多调用模型
+    monkeypatch.setattr(exercise_b02, "parse_extraction", accept)
+    result = extract(client, model, TEXT)
+    assert isinstance(result, ExtractResult)
+    assert len(client.requests) == 1
+    assert TEXT in "\n".join(str(m["content"]) for m in client.requests[0]["messages"])
+
+
+def test_extract_retries_and_tells_the_model_what_went_wrong(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, model = real_model()
+    # 真实模型不会按测试的意思"第一次故意输出错"，所以让解析这一步第一次故意失败：
+    # 相当于 jest.spyOn(...).mockRejectedValueOnce(...)。模型仍然真实参与，只是第一次的结果被判为不合格
+    replies: list[str] = []
+
+    def fail_once(reply: str) -> ExtractResult:
+        replies.append(reply)
+        if len(replies) == 1:
+            raise OutputParseError("confidence: Input should be less than or equal to 1")
+        return accept(reply)
+
+    monkeypatch.setattr(exercise_b02, "parse_extraction", fail_once)
+    result = extract(client, model, TEXT, max_retries=2)
+    assert isinstance(result, ExtractResult)
+    assert len(client.requests) == 2
+    first, second = client.sent_messages
+    # 原来的提示词原样保留，后面追加：模型上一次的输出，再追加一条让它改正的消息
+    follow_up = second[len(first) :]
+    assert second[: len(first)] == first
+    assert follow_up[0] == {"role": "assistant", "content": replies[0]}
     assert follow_up[1]["role"] == "user"
     assert "json" in str(follow_up[1]["content"]).lower()
 
 
-def test_extract_gives_up_after_max_retries() -> None:
-    model = ScriptedModel(["坏输出一", "坏输出二", "坏输出三"])
+def test_extract_gives_up_after_max_retries(monkeypatch: pytest.MonkeyPatch) -> None:
+    client, model = real_model()
+
+    def always_fails(reply: str) -> ExtractResult:
+        raise OutputParseError("测试里故意把每一次输出都判为不合格")
+
+    monkeypatch.setattr(exercise_b02, "parse_extraction", always_fails)
     with pytest.raises(OutputParseError):
-        extract(model, TEXT, max_retries=2)
-    assert model.call_count == 3
+        extract(client, model, TEXT, max_retries=2)
+    assert len(client.requests) == 3
+
+
+def test_extract_works_end_to_end_with_the_real_model() -> None:
+    """不用任何替身：你的提示词、你的解析、真实模型。允许重试，最多 3 次调用内拿到合格的结果。"""
+    client, model = real_model()
+    result = extract(client, model, TEXT)
+    assert isinstance(result, ExtractResult)
+    # 如果这里失败，先看上面打印的模型输出：连续三次都不合格，多半是提示词没把结构说清楚
+    assert 1 <= len(client.requests) <= 3

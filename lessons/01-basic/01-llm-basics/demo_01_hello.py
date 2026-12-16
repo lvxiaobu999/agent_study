@@ -54,7 +54,11 @@
     response.model                        实际回答的模型名
     response.choices[0].message.role      固定是 "assistant"
     response.choices[0].message.tool_calls 模型想调用的工具列表，没有就是 None（第 3 课）
-    response.usage.completion_tokens_details  更细的拆分，例如 reasoning_tokens
+    response.choices[0].message.reasoning_content
+                                          不是所有厂商都有（DeepSeek 有）：推理模型的"思考过程"。
+                                          正文永远读 content，这个字段入门阶段不用管
+    response.usage.completion_tokens_details  更细的拆分，例如 reasoning_tokens（思考花掉的 token，
+                                          已经计入 completion_tokens，也就是说思考也按输出计费）
     response.usage.prompt_tokens_details      更细的拆分，例如 cached_tokens
     response.choices[0].index             第几个候选，配合请求参数 n 用，平时是 0
 

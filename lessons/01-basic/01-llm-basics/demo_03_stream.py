@@ -17,6 +17,9 @@
     chunk.choices[0].finish_reason      通常只有最后一块有值（"stop"），中间的块都是 None
     chunk.choices[0].delta.role         通常只有第一块有值（"assistant"），之后都是 None
     chunk.choices                       列表。末尾可能有一个空块（choices == []），要跳过
+    chunk.choices[0].delta.reasoning_content
+                                        不是所有厂商都有（DeepSeek 有）：推理模型的"思考过程"。
+                                        和 content 一样是增量，入门阶段忽略，不要拼进回复
     chunk.usage                         token 用量。流式请求不一定带，或者只在最后
                                         一块里才有，各家厂商不一样，用之前判空
     chunk.id / created / model / object 同 demo 01。object 固定是 "chat.completion.chunk"
@@ -32,6 +35,8 @@
     第 4 块  delta = {"content": "最小单位"}
     第 5 块  delta 里没有内容，finish_reason = "stop"
     把所有 delta.content 拼起来，就是完整回复。
+    带思考过程的模型会在这之前先推送很多块 delta.reasoning_content，
+    循环里的 if piece 会把它们跳过（见 [2]）。
 
 [4] 循环里的两行防御性代码，各自对应一个真实的坑
 
@@ -95,8 +100,17 @@ def stream_reply(
     return "".join(pieces)
 
 
+def count_chunks(chunks: list[ChatCompletionChunk], field: str) -> int:
+    """数一数有多少块在某个字段上带了内容，例如 "content" 或 "reasoning_content"。"""
+    return sum(1 for chunk in chunks if chunk.choices and getattr(chunk.choices[0].delta, field, None))
+
+
 def main() -> None:
+    # sys.argv 是命令行参数列表：argv[0] 是脚本路径，argv[1:] 才是用户传进来的内容
+    # 命令行里带 --raw 就进入观察模式（只打印原始数据块，不逐字输出）
     show_raw = RAW_FLAG in sys.argv[1:]
+    # 把 --raw 以外的参数用空格拼成问题，所以不加引号、按词分开传也能拼回一句话
+    # 没传任何问题（或只传了 --raw）时 join 的结果是空串，靠 or 兜底成默认问题
     question = " ".join(arg for arg in sys.argv[1:] if arg != RAW_FLAG) or DEFAULT_QUESTION
     settings = get_settings()
     messages: list[Message] = [{"role": "user", "content": question}]
@@ -110,10 +124,17 @@ def main() -> None:
         for number, chunk in enumerate(chunks[:5], start=1):
             print(f"\n第 {number} 块：{chunk.model_dump_json(indent=2)}")
         if len(chunks) > 6:
-            print(f"\n……中间还有 {len(chunks) - 6} 块，结构都一样：delta.content 里是一小段新增的文字……")
+            print(f"\n……中间还有 {len(chunks) - 6} 块，结构类似，省略不打印……")
         if len(chunks) > 5:
             print(f"\n最后一块（第 {len(chunks)} 块）：{chunks[-1].model_dump_json(indent=2)}")
-        print(f"\n本次共收到 {len(chunks)} 块。把每块的 delta.content 拼起来，就是完整回复：\n{full_reply}")
+        # 带思考过程的模型会先推送很多块思考内容，之后才是正文。分开数一数，两种块就分清了
+        content_chunks = count_chunks(chunks, "content")
+        reasoning_chunks = count_chunks(chunks, "reasoning_content")
+        print(
+            f"\n本次共收到 {len(chunks)} 块：{content_chunks} 块带正文（delta.content），"
+            f"{reasoning_chunks} 块带思考过程（delta.reasoning_content）。"
+            f"\n把每块的 delta.content 拼起来，就是完整回复：\n{full_reply}"
+        )
         return
 
     print("助手> ", end="", flush=True)

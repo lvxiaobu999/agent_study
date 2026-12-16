@@ -8,14 +8,14 @@
 
 "把历史带上的多轮对话"和"历史太长时裁剪"，是后面 Agent 的地基：Agent 的全部状态就是一个不断变长的 `messages` 数组。这两件事现在做熟了，第 4 课写 Agent 循环时你只需要关注新东西。
 
-作业不连真实模型，用的是 `ScriptedModel`（一个测试替身，相当于前端测试里的 mock 函数：预设返回值，并记录每次收到的参数）。所以作业可以反复跑，不花钱，结果稳定。
+作业的自测直接连 `.env` 里配置的真实模型，每次运行都会消耗少量 token。真实模型的措辞无法预测，所以 5 个测试检查的都是你自己的代码做了什么：发给模型的 `messages` 对不对、存进历史的内容对不对。为了看见"发给了模型什么"，测试用 `RecordingClient` 把真实客户端包了一层：行为完全不变，只是把每次请求记下来，相当于前端的 `jest.spyOn`。因为不断言模型的措辞，自测可以放心反复跑，结果是稳定的。
 
 ## 要求
 
-打开 `exercise_b01.py`，补全 5 个 TODO。`test_exercise_b01.py` 里的 5 个测试就是验收标准，一条一条对应：
+打开 `exercise_b01.py`，补全 5 个 TODO。`ChatSession` 直接调用 `client.chat.completions.create(...)`，写法和 demo 02 一样。`test_exercise_b01.py` 里的 5 个测试就是验收标准，一条一条对应：
 
 1. **system 永远排第 0 条**：`messages[0]` 始终是 system 消息。
-2. **把历史带给模型**：第 2 次提问时，发给模型的 `messages` 必须是"system、第一问、回复一、第二问"。
+2. **把历史带给模型**：第 2 次提问时，发给模型的 `messages` 必须是"system、第一问、模型的第一句回复、第二问"。
 3. **回复要记录**：`ask()` 返回模型的回复，并且这条回复出现在历史末尾。
 4. **裁剪**：`ask()` 返回之前，system 之外的消息最多保留 `max_messages` 条（保留最新的）。
 5. **开头不能是 assistant**：裁剪后，system 之后的第一条必须是 user 消息。如果一条 assistant 回复对应的提问已经被裁掉了，把这条回复也去掉。
@@ -25,14 +25,14 @@
 ```bash
 # 1. 打开 lessons/01-basic/01-llm-basics/exercise_b01.py，补全 TODO
 
-# 2. 跑自测（现在应该是 4 个失败、1 个通过）
+# 2. 跑自测（直接连真实模型，先确认 .env 已配好；现在应该是 4 个失败、1 个通过）
 uv run pytest lessons/01-basic/01-llm-basics -q
 
-# 3. 全部通过后，用真模型试一下
-uv run python lessons/01-basic/01-llm-basics/try_with_real_model.py
+# 3. 全部通过后，随意聊几句，观察历史被裁剪后模型什么时候开始忘记
+uv run python lessons/01-basic/01-llm-basics/try_your_chat_session.py
 ```
 
-（第 3 步的脚本在仓库根目录运行即可，多聊几轮，观察历史被裁剪后模型什么时候开始忘记。）
+（第 3 步的脚本在仓库根目录运行即可。先告诉它一个数字，多聊几轮，最早的消息被裁掉之后它就答不上来了。）
 
 ## 提示
 
@@ -44,7 +44,8 @@ uv run python lessons/01-basic/01-llm-basics/try_with_real_model.py
 ```python
 def ask(self, user_text: str) -> str:
     self._messages.append({"role": "user", "content": user_text})
-    reply = self.model.chat(self._messages)
+    response = self.client.chat.completions.create(model=self.model, messages=self._messages)
+    reply = response.choices[0].message.content or ""
     self._messages.append({"role": "assistant", "content": reply})
     self._trim()
     return reply
@@ -84,7 +85,7 @@ def _trim(self) -> None:
 
 ## 选做挑战
 
-1. 把 `ask()` 换成流式：一边从模型接收一边打印，结束后把完整回复存进历史。（需要给 `OpenAIChatModel` 加一个流式方法，可以直接用 `client.chat.completions.create(..., stream=True)`。）
+1. 把 `ask()` 换成流式：一边从模型接收一边打印，结束后把完整回复存进历史。直接用 `client.chat.completions.create(..., stream=True)`，写法见 demo 03。
 2. 把"按条数裁剪"改成"按字符预算裁剪"：总长度超过 3000 字符时，从最早的消息开始删。
 
 ## 做完之后

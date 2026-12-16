@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from typing import Annotated
 
-from agentkit.config import run_example
+from agentkit.config import get_settings, run_example
 from agentkit.models import ChatModel, Message, OpenAIChatModel, assistant_message
 
 from exercise_b03 import ToolRegistry
@@ -59,6 +59,8 @@ def run(model: ChatModel, question: str, tools: ToolRegistry) -> str:
 
 
 def main() -> None:
+    settings = get_settings()
+    print(f"连接 {settings.base_url}，模型 {settings.model}")
     question = input("问点什么（例如：北京天气怎么样？再帮我算 1287 加 343）> ").strip()
     run(OpenAIChatModel.from_env(), question, registry)
 

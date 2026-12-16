@@ -27,7 +27,7 @@ def get_weather(city: Annotated[str, "城市名"] = "北京") -> dict:
 
 ## 要求
 
-`test_exercise_b03.py` 里的 19 个测试就是验收标准，按三组来读：
+`test_exercise_b03.py` 里的 20 个测试就是验收标准，按四组来读：
 
 **`tool_schema(func)`**
 
@@ -48,12 +48,16 @@ def get_weather(city: Annotated[str, "城市名"] = "北京") -> dict:
 9. 任何失败都不抛异常，返回以"错误"开头的文字：工具不存在（写出是哪个名字）、`arguments_json` 不是合法 JSON、参数和签名对不上（缺参数、多参数）、函数内部抛了异常（要写出异常类型和内容）。
 10. 结果里有无法转 JSON 的对象（比如日期）时，用 `str()` 兜底，仍然返回 JSON。
 
+**真实模型端到端**（前 19 个测试都不需要模型，这一个会真实调用）
+
+11. 把注册表交给真实模型，走完一次工具调用回合：`to_openai_tools()` 生成的清单要交给模型；模型请求的必须是 `get_weather`；你的 `execute` 的返回值不能以"错误"开头；把结果回传后，模型最终的回答里要带上工具查到的天气。
+
 ## 怎么开始
 
 ```bash
-uv run pytest lessons/01-basic/03-tool-calling -q     # 现在应该是 19 个失败
+uv run pytest lessons/01-basic/03-tool-calling -q     # 现在应该是 20 个失败
 # 打开 exercise_b03.py，建议按 tool_schema → register → to_openai_tools → execute 的顺序做
-uv run pytest lessons/01-basic/03-tool-calling -q     # 目标：19 个通过
+uv run pytest lessons/01-basic/03-tool-calling -q     # 目标：20 个通过
 ```
 
 ## 提示
@@ -113,7 +117,7 @@ first_line = doc.splitlines()[0].strip() if doc else ""
 
 ## 验收标准
 
-- 19 个测试全部通过。
+- 20 个测试全部通过（最后一个会真实调用模型，运行前确认 `.env` 已经配好）。
 - 用真模型试一次你自己的注册表（它会打印生成的工具清单、模型的调用请求、你的 `execute` 的返回值和最终回答）：
 
 ```bash

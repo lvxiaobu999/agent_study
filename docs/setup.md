@@ -49,7 +49,15 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-打开 `.env`，把 `LLM_API_KEY=` 后面的占位文字换成你的 Key。如果换厂商，再把 `LLM_BASE_URL` 和 `LLM_MODEL` 改成对应的值。
+打开 `.env`，写入下面几行（`.env.example` 里只有操作说明、没有默认值，所以变量要自己写，名字和这里保持一致）：
+
+```bash
+LLM_API_KEY=你的 Key
+LLM_BASE_URL=接口地址，用上面表里的某一个
+LLM_MODEL=模型名，用上面表里的某一个
+```
+
+只用智谱的话，后两行可以不写，代码里的默认值就是智谱的地址和 `glm-4.7-flash`。换了厂商，三行都写上。
 
 ## 第 4 步：验证
 
@@ -69,7 +77,15 @@ uv run python lessons/01-basic/01-llm-basics/demo_01_hello.py
 uv run pytest
 ```
 
-应该看到 `32 passed`（测试数量会随课程增加）。这些测试不需要 API Key，它们验证的是课程示例和工具包本身没问题。
+应该看到 `37 passed`（测试数量会随课程增加）。这些是仓库自己的离线测试，不需要 API Key：它们用假的 HTTP 服务顶替真实模型，验证 `agentkit` 工具包和示例代码的逻辑没问题。
+
+每一课的作业自测是另一回事，它们直接连你配好的真实模型：
+
+```bash
+uv run pytest lessons/01-basic/01-llm-basics -q
+```
+
+每次运行都会真实调用模型（消耗少量 token），所以要先完成第 3 步。它只断言你的代码做了什么，不断言模型的措辞，所以可以放心反复跑。
 
 ## 可选：用 git 管起来
 

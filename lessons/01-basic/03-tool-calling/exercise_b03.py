@@ -1,6 +1,6 @@
 """作业 B03：工具注册表——Agent 的"工具箱"。
 
-把 TODO 的地方补全，然后运行自测：
+把 TODO 的地方补全，然后运行自测（最后一个测试会真实调用模型）：
 
     uv run pytest lessons/01-basic/03-tool-calling -q
 

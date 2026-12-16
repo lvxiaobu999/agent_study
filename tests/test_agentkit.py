@@ -1,4 +1,7 @@
-"""agentkit 自身的测试：配置读取、模型封装、测试替身。"""
+"""agentkit 自身的离线测试：配置读取、模型封装、测试辅助（记录器和假模型）。
+
+真实模型用 MockLLM 顶替，所以不需要 API Key。作业的自测在各课目录下，那才是直接连真实模型的。
+"""
 
 from __future__ import annotations
 
@@ -7,7 +10,7 @@ import pytest
 import agentkit.config as config
 from agentkit.config import Settings, get_client, get_settings
 from agentkit.models import OpenAIChatModel, ToolCall, Turn, assistant_message
-from agentkit.testing import ScriptedModel
+from agentkit.testing import RecordingClient, ScriptedModel
 
 
 def no_env(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -84,6 +87,40 @@ def test_scripted_model_tells_you_when_calls_exceed_the_script() -> None:
     model.chat([])
     with pytest.raises(AssertionError, match="用完"):
         model.chat([])
+
+
+def test_recording_client_passes_requests_through_and_records_them(mock_llm) -> None:
+    mock = mock_llm(["你好，我是mock模型"])
+    client = RecordingClient(mock.client)
+    response = client.chat.completions.create(model="mock-model", messages=[{"role": "user", "content": "hi"}])
+    assert response.choices[0].message.content == "你好，我是mock模型"
+    assert client.requests == [{"model": "mock-model", "messages": [{"role": "user", "content": "hi"}]}]
+    assert client.sent_messages == [[{"role": "user", "content": "hi"}]]
+    assert len(mock.requests) == 1
+
+
+def test_recording_client_records_a_snapshot_not_a_reference(mock_llm) -> None:
+    mock = mock_llm(["好的"])
+    client = RecordingClient(mock.client)
+    messages = [{"role": "user", "content": "你好"}]
+    client.chat.completions.create(model="mock-model", messages=messages)
+    messages.append({"role": "assistant", "content": "被改动了"})
+    assert client.sent_messages == [[{"role": "user", "content": "你好"}]]
+
+
+def test_recording_client_works_with_streams_too(mock_llm) -> None:
+    mock = mock_llm(["流式回复"])
+    client = RecordingClient(mock.client)
+    stream = client.chat.completions.create(model="mock-model", messages=[{"role": "user", "content": "hi"}], stream=True)
+    assert "".join(chunk.choices[0].delta.content or "" for chunk in stream if chunk.choices) == "流式回复"
+    assert client.requests[0]["stream"] is True
+
+
+def test_recording_client_leaves_everything_else_to_the_real_client(mock_llm) -> None:
+    mock = mock_llm(["好的"])
+    client = RecordingClient(mock.client)
+    assert client.base_url == mock.client.base_url
+    assert [model.id for model in client.models.list().data] == ["mock-model"]
 
 
 def test_openai_model_chat(mock_llm) -> None:

@@ -14,7 +14,8 @@ from openai import OpenAI
 
 BASE_URL = "http://mock-llm.invalid/v1"
 
-# 剧本里的一项：字符串表示纯文本回复；字典表示工具调用（可以附带 content）。
+# 剧本里的一项：字符串表示纯文本回复；字典表示工具调用（可以附带 content），
+# 也可以用 reasoning_content 模拟带思考过程的模型（例如 DeepSeek）。
 ScriptItem = str | dict[str, Any]
 
 
@@ -74,7 +75,7 @@ class MockLLM:
         if isinstance(item, str):
             return {"role": "assistant", "content": item}, "stop"
         calls = []
-        for index, call in enumerate(item["tool_calls"]):
+        for index, call in enumerate(item.get("tool_calls") or []):
             arguments = call["arguments"]
             calls.append(
                 {
@@ -86,7 +87,10 @@ class MockLLM:
                     },
                 }
             )
-        return {"role": "assistant", "content": item.get("content"), "tool_calls": calls}, "tool_calls"
+        message: dict[str, Any] = {"role": "assistant", "content": item.get("content"), "tool_calls": calls}
+        if item.get("reasoning_content"):
+            message["reasoning_content"] = item["reasoning_content"]
+        return message, "tool_calls" if calls else "stop"
 
     def _completion(self, item: ScriptItem) -> dict[str, Any]:
         message, finish_reason = self._message(item)
@@ -112,6 +116,9 @@ class MockLLM:
 
         message, finish_reason = self._message(item)
         events = [chunk({"role": "assistant", "content": ""})]
+        # 带思考过程的模型：先推送思考内容，之后才开始推送正文
+        if message.get("reasoning_content"):
+            events.append(chunk({"reasoning_content": message["reasoning_content"]}))
         content = message.get("content")
         if content:
             middle = max(1, len(content) // 2)

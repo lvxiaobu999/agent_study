@@ -1,4 +1,6 @@
-"""基础阶段示例代码的离线冒烟测试：不连真实模型，也能确认示例的逻辑是对的。
+"""基础阶段示例代码的离线冒烟测试：用假的 HTTP 服务顶替真实模型，确认示例的逻辑是对的。
+
+这是仓库自己的回归测试，不需要 API Key。作业的自测在各课目录下，那些才直接连真实模型。
 
 运行：
     uv run pytest tests/test_demos_basic.py -q
@@ -101,6 +103,20 @@ def test_b01_demo_03_raw_mode_prints_each_chunk(mock_llm, monkeypatch, capsys) -
     assert "第 1 块" in out and '"role": "assistant"' in out
     assert '"finish_reason": "stop"' in out
     assert "完整回复：\n你好，世界" in out
+
+
+def test_b01_demo_03_keeps_reasoning_out_of_the_reply(mock_llm, monkeypatch, capsys) -> None:
+    # 带思考过程的模型（例如 DeepSeek）会先推送 reasoning_content：raw 模式分开计数，思考内容不混进正文
+    demo = load_module(B01 / "demo_03_stream.py")
+    mock = mock_llm([{"content": "你好，世界", "reasoning_content": "用户打了个招呼，我该问好"}])
+    monkeypatch.setattr(demo, "get_client", lambda settings: mock.client)
+    monkeypatch.setattr(demo, "get_settings", lambda: settings_for(mock))
+    monkeypatch.setattr(sys, "argv", ["demo_03_stream.py", "--raw", "打个招呼"])
+    demo.main()
+    out = capsys.readouterr().out
+    assert "本次共收到 5 块：2 块带正文（delta.content），1 块带思考过程（delta.reasoning_content）" in out
+    assert "完整回复：\n你好，世界" in out
+    assert "问好" not in out.split("完整回复：")[1]
 
 
 # ---------- B02 ----------

@@ -94,10 +94,12 @@ print(response.choices[0].message.content)
 | `choices[0].finish_reason` | `str` | 模型为什么停下来 | 判断回答是否完整、是否要调用工具 |
 | `usage.prompt_tokens`、`usage.completion_tokens`、`usage.total_tokens` | `int` | 输入、输出、合计的 token 数 | 算钱，防止超出上下文窗口 |
 | `choices[0].message.tool_calls` | `list \| None` | 模型想调用的工具 | 第 3 课 |
+| `choices[0].message.reasoning_content` | `str \| None` | 推理模型的"思考过程"。个别厂商才有，DeepSeek 有 | 不用。正文只读 `content` |
 | `model` | `str` | 实际回答的模型名 | 记日志 |
 | `id` | `str` | 这次请求的编号 | 找厂商排查问题时 |
 | `created` | `int` | 响应生成时间，Unix 时间戳（秒） | 记日志 |
 | `choices[0].message.role` | `str` | 固定是 `assistant` | 很少 |
+| `usage.completion_tokens_details.reasoning_tokens` | `int \| None` | 思考花掉的 token，已经计入 `completion_tokens`（思考也按输出计费） | 需要精细统计时 |
 | `usage.*_tokens_details` | 对象 | 更细的拆分，如 `reasoning_tokens`、`cached_tokens` | 需要精细统计时 |
 | `choices[0].index` | `int` | 第几个候选，平时是 0 | 很少 |
 | `object`、`system_fingerprint`、`service_tier`、`metadata`、`moderation`、`logprobs` 等 | | 进阶字段，入门阶段恒为 `null` 或固定值 | 不用 |
@@ -164,6 +166,7 @@ for chunk in stream:
 | --- | --- |
 | `choices[0].delta.content` | 这一块新增的文字。可能是 `None` 或空串，所以要先判断 |
 | `choices[0].delta.role` | 通常只有第一块有值（`assistant`），之后都是 `None` |
+| `choices[0].delta.reasoning_content` | 推理模型的"思考过程"，个别厂商才有（DeepSeek 有）。同样是增量，忽略它，不要拼进回复 |
 | `choices[0].finish_reason` | 通常只有最后一块有值（`stop`），中间都是 `None` |
 | `choices` | 可能是空列表（末尾只带用量信息的块），不判空会报 `IndexError` |
 | `usage` | 流式请求不一定带，或者只在最后一块里才有，各家不一样。用之前判空 |
@@ -176,6 +179,7 @@ uv run python lessons/01-basic/01-llm-basics/demo_03_stream.py --raw "打个招�
 ```
 
 - `flush=True` 让文字立刻出现在终端上，不然会被缓冲到结束才一次性刷出来。
+- 用带思考过程的模型（例如 DeepSeek 的 `deepseek-flash`，问到需要解释的问题时会先思考）时，`助手>` 后面会先停顿一会儿：这段时间到达的是 `delta.reasoning_content` 块，上面这段代码把它们跳过了，所以屏幕上暂时没有字。思考结束，正文才开始逐字出现。
 
 **前端视角**：这背后就是 SSE（Server-Sent Events）。你在前端用 `EventSource` 或 `fetch` 读 `ReadableStream` 接过的一模一样，只不过后面的中等阶段（M02），轮到你在后端生产它。
 
@@ -199,7 +203,7 @@ uv run python lessons/01-basic/01-llm-basics/demo_03_stream.py --raw "打个招�
 
 ## 7. 作业
 
-见 [exercise.md](exercise.md)：写一个带记忆、会自动裁剪历史的 `ChatSession`。
+见 [exercise.md](exercise.md)：写一个带记忆、会自动裁剪历史的 `ChatSession`。作业的自测直接连真实模型，运行前确认 `.env` 已经配好。
 
 ## 8. 完成标准
 
