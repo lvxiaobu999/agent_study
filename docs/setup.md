@@ -61,7 +61,7 @@ uv run python scripts/list_models.py
 uv run python lessons/01-basic/01-llm-basics/demo_01_hello.py
 ```
 
-第二条命令应该打印出模型对"用一句话解释什么是 Token"的回答，以及这一句话花了多少 token。
+第二条命令会打印模型对"用一句话解释什么是 Token"的回答、这次花了多少 token，以及完整的 `response` 对象长什么样（它的每个属性是做什么的，写在 `demo_01_hello.py` 文件顶部）。
 
 ## 第 5 步：跑一遍测试
 
@@ -69,7 +69,7 @@ uv run python lessons/01-basic/01-llm-basics/demo_01_hello.py
 uv run pytest
 ```
 
-应该看到 `30 passed`（测试数量会随课程增加）。这些测试不需要 API Key，它们验证的是课程示例和工具包本身没问题。
+应该看到 `32 passed`（测试数量会随课程增加）。这些测试不需要 API Key，它们验证的是课程示例和工具包本身没问题。
 
 ## 可选：用 git 管起来
 
