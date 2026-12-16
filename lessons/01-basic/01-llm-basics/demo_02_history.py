@@ -1,5 +1,48 @@
 """demo 02：多轮对话——"记忆"是你自己维护的。
 
+【关键知识点】先读这一段，再往下看代码
+======================================
+
+[1] 模型没有记忆，"历史"就是你自己维护的 messages 列表
+
+    每一轮对话都做同样的三件事：
+
+        messages.append({"role": "user", "content": 用户说的话})      # 第 1 步
+        response = client.chat.completions.create(model, messages)     # 第 2 步
+        messages.append({"role": "assistant", "content": 模型的回复})  # 第 3 步
+
+    所以 messages 会这样增长：
+        [system]
+        [system, user, assistant]
+        [system, user, assistant, user, assistant]
+        ...
+    第 2 步每次发的都是"到目前为止的全部历史"。模型每次都从头读一遍，
+    它并不记得上一轮发生过什么。
+
+[2] 为什么第 3 步要你自己 append，不能指望模型
+
+    create() 不保存任何东西。它的返回值 response 只是一次性的结果对象，
+    不把它放进 messages，下一轮模型就看不到自己说过的话（见代码里的失忆实验）。
+
+[3] reply = response.choices[0].message.content or ""
+
+    content 的类型是 str | None（模型想调用工具时是 None），
+    而 assistant 消息的 content 必须是字符串，所以用 or "" 把 None 变成空串。
+    为什么不直接把 response.choices[0].message 放进 messages？它不是字典，
+    转成字典时会带上一堆值为 null 的字段，部分厂商会拒绝。自己写最干净。
+
+[4] 历史越来越长，是要付代价的
+
+    每一轮都发全部历史，所以 response.usage.prompt_tokens 会一轮比一轮大：
+    花钱越来越多，最后撞上上下文窗口的上限，直接报错。
+    这就是作业要你"自动裁剪历史"的原因。
+
+[5] 本课用到的三种 role（第 3 课还有第四种：tool）
+
+    role="system"     开发者写的，设定身份和规则。放在第 0 条，全程不变
+    role="user"       用户说的话
+    role="assistant"  模型说过的话，由你亲手放进去
+
 运行：
     uv run python lessons/01-basic/01-llm-basics/demo_02_history.py
 """
@@ -34,19 +77,22 @@ def chat_loop(
         if not user_text:
             continue
 
-        # 1. 用户说的话进历史
+        # [1] 第 1 步：用户说的话进历史
         messages.append({"role": "user", "content": user_text})
 
-        # 2. 把"到目前为止的完整历史"发给模型。模型自己什么都不记得。
+        # [1] 第 2 步：把"到目前为止的完整历史"发给模型。模型自己什么都不记得。
         response = client.chat.completions.create(model=model, messages=messages)
+
+        # [3] content 可能是 None，用 or "" 兜住
         reply = response.choices[0].message.content or ""
 
-        # 3. 模型的回复也要进历史。
+        # [2] 第 3 步：模型的回复也要进历史。
         #    做个实验：注释掉下面这一行再运行，它就会"失忆"。
         messages.append({"role": "assistant", "content": reply})
 
         say(f"助手> {reply}")
-        say(f"      [历史里现在有 {len(messages)} 条消息]")
+        # [4] 留意这个数字：用真实模型聊得越久，它涨得越快
+        say(f"      [历史里现在有 {len(messages)} 条消息，本轮输入 {response.usage.prompt_tokens} tokens]")
         say()
 
 

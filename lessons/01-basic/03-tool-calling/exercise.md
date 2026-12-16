@@ -23,7 +23,7 @@ def get_weather(city: Annotated[str, "城市名"] = "北京") -> dict:
 
 第 4 课的 Agent 循环每一轮都要做三件事：把工具清单发给模型、执行模型请求的工具、把结果回传。这三件事正好对应注册表的三个方法。现在把它做扎实，第 4 课的循环本身就只有十几行。
 
-这也是你第一次用到两个 Python 的"反射"能力：从类型注解读出信息（`typing.get_type_hints`）和从函数签名读出信息（`inspect.signature`）。它们相当于 TypeScript 里的 `infer` 和 `Parameters<typeof fn>`：类型信息在运行时还在，所以能自动生成文档和校验。后面把工具做成 MCP Server（medium 阶段）时，靠的也是它们。
+这也是你第一次用到两个 Python 的"反射"能力：从类型注解读出信息（`typing.get_type_hints`）和从函数签名读出信息（`inspect.signature`）。它们相当于 TypeScript 里的 `infer` 和 `Parameters<typeof fn>`：类型信息在运行时还在，所以能自动生成文档和校验。后面把工具做成 MCP Server（中等阶段 M08）时，靠的也是它们。
 
 ## 要求
 
@@ -125,7 +125,7 @@ uv run python lessons/01-basic/03-tool-calling/try_your_registry.py
 ## 选做挑战
 
 1. 让 `tool_schema` 支持 `list[float]` 和可选参数 `X | None`。
-2. 给 `Tool` 加一个 `dangerous: bool` 字段，危险工具（比如删文件、执行命令）在执行前先打印一行警告。这是 medium 阶段"人在回路"的雏形。
+2. 给 `Tool` 加一个 `dangerous: bool` 字段，危险工具（比如删文件、执行命令）在执行前先打印一行警告。这是中等阶段 M09「人在回路」的雏形。
 
 ## 做完之后
 

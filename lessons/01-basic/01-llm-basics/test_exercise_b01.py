@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+from agentkit.config import get_client, get_settings
 from agentkit.testing import ScriptedModel
 
 from exercise_b01 import ChatSession
@@ -14,8 +15,11 @@ SYSTEM = "你是一个简洁的助手"
 
 
 def new_session(max_messages: int = 12, replies: tuple[str, ...] = ("回复一", "回复二", "回复三")):
-    model = ScriptedModel(list(replies))
-    return ChatSession(model, SYSTEM, max_messages=max_messages), model
+    # model = ScriptedModel(list(replies))
+    clien = get_client()
+    settings = get_settings()
+    model = settings.model
+    return ChatSession(clien, model, SYSTEM, max_messages=max_messages), model
 
 
 def test_system_prompt_is_always_the_first_message() -> None:

@@ -1,5 +1,18 @@
 """列出你的 API Key 可用的模型，确认 .env 里的 LLM_MODEL 没写错。
 
+【关键知识点】
+[1] client.models.list() 调用的是 GET {base_url}/models，返回一个"分页对象"（Page[Model]）
+      page.data             模型列表，每一项是一个 Model 对象
+      model.id              模型名。要写进 LLM_MODEL 的就是它
+      model.created         创建时间，Unix 时间戳（秒）
+      model.owned_by        归属方，例如组织名
+      model.object          固定是 "model"
+    它和第 1 课的 chat.completions.create() 一样：发一个 HTTP 请求，返回一个带类型的对象。
+    不同的是，不是所有厂商都支持"列出模型"这个接口，所以调用要包在 try 里。
+
+[2] 列表可能很长（几十上百个），而且不一定每个都能用于对话。
+    认不准时，对照厂商官网的模型列表或控制台。
+
 运行：
     uv run python scripts/list_models.py
 """
