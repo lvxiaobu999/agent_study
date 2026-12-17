@@ -7,3 +7,8 @@
 3. **疑问清单**：没想通的问题记下来，攒着一起问我。
 
 建议每课一个文件，命名如 `B03-tool-calling.md`。
+
+## 02-prompt-and-structured-output
+
+### 用户提示词标签<feedback>
+    用户提示词标签有什么用，怎么防止prompt攻击
