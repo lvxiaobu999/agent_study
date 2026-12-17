@@ -135,7 +135,7 @@ demo 03 的关键知识点（细节见该文件顶部的【关键知识点】）
 ## 5. 几个容易踩的坑
 
 - **模型会用 Markdown 代码块包住 JSON**。所以解析时要能从一段文字里把 JSON 对象取出来，而不是直接 `json.loads(整段回复)`。
-- **模型可能照着 Schema 的样子，把字段包进一层 `properties`**。实测 DeepSeek 在 `json_object` 模式下，即使 `temperature=0`，第一次输出也有可能是不合格的 `{"properties": {...}}`，校验会报 `Field required`。这正是第 4 节第 4 步要解决的：把错误信息告诉模型，它下一次通常就改对了。
+- **提示词说得含糊时，模型可能照着 Schema 的样子，把字段包进一层 `properties`**。实测 DeepSeek 在 `json_object` 模式下，即使 `temperature=0`：只说"按下面的结构输出"的提示词，9 次里有 5 次第一次输出的是不合格的 `{"properties": {...}}`，校验会报 `Field required`；写成"严格按照以下 JSON Schema 输出"并紧挨着给出 Schema，12 次全部合格。所以格式要求要写得明确。万一还是不合格，第 4 节第 4 步会兜底：把错误信息告诉模型，它下一次通常就改对了。
 - **`temperature` 调到 0**（或很低）再做抽取，稳定性会好很多。
 - **不要用字符串方法硬解析模型的输出**（正则、`split`）。模型措辞稍微变一下就全坏了。永远走"JSON + Schema 校验"这条路。
 - SDK 还提供一个 `client.chat.completions.parse(...)`，可以直接传入 Pydantic 模型拿到解析好的结果。它依赖厂商对 `json_schema` 模式的支持，OpenAI 支持得最好，国内厂商不一定支持。所以本课程统一用上面这个"通用套路"。
