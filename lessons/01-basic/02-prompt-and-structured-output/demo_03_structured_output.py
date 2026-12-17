@@ -120,6 +120,7 @@ def extract_bug_report(
         try:
             report = BugReport.model_validate(json_object_in(reply))
         except (ValueError, ValidationError) as exc:
+            print(f"校验失败：{exc}\n")
             problem = exc.errors()[0]["msg"] if isinstance(exc, ValidationError) else str(exc)
             say(f"校验失败：{problem}，把问题告诉模型，让它重来一次\n")
             # [4] 坏输出 + 错误说明，一起追加进历史
