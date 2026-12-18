@@ -128,6 +128,19 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
 
 
 def run_tool_roundtrip(model: ChatModel, question: str, say: Callable[..., Any] = print) -> str:
+    """完整走一遍工具调用的回合：模型请求调用工具，程序执行并把结果回传，模型给出最终回答。
+
+    参数：
+        model    模型，ChatModel 接口。传真实模型或测试用的假模型都可以
+        question 用户的问题
+        say      怎么输出过程，默认是 print。测试时换成收集到列表里的函数
+
+    返回：
+        模型的最终回答。模型如果判断不需要工具，就直接返回它的回答，这时只调用了一次模型。
+
+    这就是 README 第 2 节"六步回合"的代码形式，每一步对应代码里的 [0] 到 [4]。
+    第 4 课的 Agent 循环，就是把这个函数放进一个可以循环多轮的 while 里。
+    """
     messages: list[Message] = [{"role": "user", "content": question}]
 
     # [0] 第 1 轮：把工具说明书一起发过去。模型自己决定调不调用、调用哪个、参数是什么。
@@ -166,6 +179,7 @@ def run_tool_roundtrip(model: ChatModel, question: str, say: Callable[..., Any] 
 
 
 def main() -> None:
+    """入口：用同一个模型问两个问题，一个需要调用工具，一个不需要。"""
     settings = get_settings()
     model = OpenAIChatModel(get_client(settings), settings.model)
     print("=== 问题一：需要调用工具 ===")

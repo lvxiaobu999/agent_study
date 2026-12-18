@@ -23,7 +23,15 @@ from agentkit.config import get_client, get_settings, run_example
 
 
 def list_model_ids() -> list[str] | None:
-    """返回可用模型的 ID 列表；厂商不支持"列出模型"接口时返回 None。"""
+    """列出你的 Key 可用的模型，返回按名字排序的模型 ID 列表。
+
+    用法（在仓库根目录）：
+        uv run python scripts/list_models.py
+
+    返回：
+        模型 ID 的列表。厂商不支持"列出模型"接口时返回 None，并打印一句说明。
+        拿不准模型名时用它查：.env 里的 LLM_MODEL 应该是列表里的某一个。
+    """
     settings = get_settings()
     client = get_client(settings, max_retries=0, timeout=20.0)
     print(f"LLM_BASE_URL = {settings.base_url}")
@@ -38,6 +46,7 @@ def list_model_ids() -> list[str] | None:
 
 
 def main() -> None:
+    """入口：打印可用模型并标出你当前配置的那一个；它不在列表里时给出提醒。"""
     ids = list_model_ids()
     if ids is None:
         return

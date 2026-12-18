@@ -14,6 +14,7 @@ DEFAULT_TEXT = "物流很快，第二天就到了，但包装有点简陋，盒�
 
 
 def main() -> None:
+    """入口：读一段用户反馈，用你写的 extract 抽取信息并打印结果。"""
     settings = get_settings()
     print(f"连接 {settings.base_url}，模型 {settings.model}")
     text = input("粘贴一段用户反馈（直接回车用默认文本）> ").strip() or DEFAULT_TEXT

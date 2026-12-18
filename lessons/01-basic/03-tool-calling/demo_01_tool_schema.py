@@ -91,12 +91,26 @@ HAND_WRITTEN: dict[str, Any] = {
 
 
 # [4] 写法二：参数用一个 Pydantic 模型描述，Schema 自动生成。
+# 这个类不写 docstring：Pydantic 会把它写进 Schema 的 description，模型会看到。
 class WeatherArgs(BaseModel):
     city: str = Field(description="城市名，例如：北京")
     unit: Literal["摄氏度", "华氏度"] = Field("摄氏度", description="温度单位")
 
 
 def tool_from_pydantic(name: str, description: str, args_model: type[BaseModel]) -> dict[str, Any]:
+    """用 Pydantic 模型生成一份工具说明书：参数部分由 args_model 的 JSON Schema 自动生成。
+    对应文件顶部的 [4]。
+
+    参数：
+        name        工具名，要和真正执行的函数同名
+        description 一句说明，是写给模型看的：模型靠它决定要不要调用这个工具
+        args_model  描述参数的 Pydantic 模型，每个字段就是一个参数
+
+    返回：
+        OpenAI 格式的工具说明，形如
+        {"type": "function", "function": {"name", "description", "parameters"}}。
+        它和 HAND_WRITTEN 等价，但不会和参数模型对不上。
+    """
     # parameters 这一部分，就是参数模型的 JSON Schema
     return {
         "type": "function",
@@ -109,10 +123,12 @@ def tool_from_pydantic(name: str, description: str, args_model: type[BaseModel])
 
 
 def generated_schema() -> dict[str, Any]:
+    """生成 get_weather 的工具说明（写法二），供 main 打印出来和 HAND_WRITTEN 对比。"""
     return tool_from_pydantic("get_weather", "查询某个城市当前的天气。", WeatherArgs)
 
 
 def main() -> None:
+    """入口：打印手写的和自动生成的两份工具说明，让读者对比。"""
     print("一个工具在模型眼里是这样的一份说明：\n")
     print(json.dumps(HAND_WRITTEN, ensure_ascii=False, indent=2))
     print("\n参数部分用 Pydantic 模型生成，结果等价：\n")

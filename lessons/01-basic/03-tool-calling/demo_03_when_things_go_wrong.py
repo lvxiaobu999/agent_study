@@ -55,10 +55,12 @@ from agentkit.models import ToolCall
 
 
 def get_weather(city: str) -> dict[str, str]:
+    """假工具：不管什么城市都返回晴天。用来演示正常执行。"""
     return {"city": city, "天气": "晴"}
 
 
 def query_db(sql: str) -> dict[str, str]:
+    """假工具：一调用就抛异常。用来演示"工具自己报错"时该怎么兜底。"""
     raise RuntimeError("数据库连不上")
 
 
@@ -74,14 +76,30 @@ BAD_CALLS: list[ToolCall] = [
 
 
 def call_naively(call: ToolCall, tools: dict[str, Callable[..., Any]]) -> str:
-    """不兜底的版本：任何一处出错都会让整个程序崩溃。"""
+    """不兜底的版本：任何一处出错都会让整个程序崩溃。
+
+    参数：
+        call   模型发出的一次工具调用请求
+        tools  工具名到函数的映射
+
+    返回：
+        执行结果的 JSON 字符串。但只要有一处出错就抛异常：工具名不存在抛 KeyError，
+        arguments 不是合法 JSON 抛 JSONDecodeError，参数对不上抛 TypeError，
+        工具内部报错就把那个异常原样抛出来。
+    """
     function = tools[call.name]  # 工具名不存在 -> KeyError
     result = function(**json.loads(call.arguments))  # JSON 解析失败 -> JSONDecodeError；参数不对 -> TypeError
     return json.dumps(result, ensure_ascii=False)
 
 
 def call_safely(call: ToolCall, tools: dict[str, Callable[..., Any]]) -> str:
-    """工程上正确的版本：把每一种失败都变成一段文字，回传给模型，让它有机会自己纠正。"""
+    """工程上正确的版本：把每一种失败都变成一段文字，回传给模型，让它有机会自己纠正。
+
+    参数和返回值同 call_naively。区别是它永远不会抛异常：
+    成功时返回结果的 JSON 字符串；失败时返回一段以"错误"开头的文字。
+
+    第 3 课的作业，要你把这里的三个关卡写进 ToolRegistry.execute。
+    """
     # [3] 第 1 关：工具名存在吗
     if call.name not in tools:
         return f"错误：没有名为 {call.name} 的工具。可用的工具：{', '.join(tools)}"
@@ -99,6 +117,7 @@ def call_safely(call: ToolCall, tools: dict[str, Callable[..., Any]]) -> str:
 
 
 def main() -> None:
+    """入口：对四种"说错"的调用请求，分别用不兜底和兜底的写法各执行一遍。"""
     for call in BAD_CALLS:
         print(f"模型请求：{call.name}({call.arguments})")
         try:

@@ -17,6 +17,7 @@ EXIT_WORDS = {"exit", "quit", "q"}
 
 
 def main() -> None:
+    """入口：建一个最多保留 6 条消息的会话，在命令行里一问一答地聊。"""
     settings = get_settings()
     print(f"连接 {settings.base_url}，模型 {settings.model}")
     session = ChatSession(

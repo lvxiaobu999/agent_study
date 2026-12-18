@@ -64,6 +64,8 @@ FEEDBACK = """点"提交订单"之后页面一直转圈，等了快一分钟弹�
 用的安卓小米 14，App 是昨天刚更新的 5.0 版本。订单页其他按钮都正常。"""
 
 
+# 要抽取的结构。类的 docstring 故意不写：Pydantic 会把它写进 JSON Schema 的 description，
+# 而这个 Schema 是要原样放进提示词的。字段的说明用 Field(description=...) 写，那是给模型看的。
 class BugReport(BaseModel):
     title: str = Field(description="一句话概括问题")
     severity: Literal["低", "中", "高"]
@@ -75,6 +77,15 @@ SYSTEM_PROMPT = "你是 Bug 分诊助手。只输出一个 JSON 对象，不要�
 
 
 def build_messages(feedback: str) -> list[Message]:
+    """构造这次请求的 messages：system 定规则，user 给出 JSON Schema 和用户反馈。
+    对应文件顶部的 [1]。
+
+    参数：
+        feedback  要分析的用户反馈
+
+    返回：
+        两条消息的列表，可以直接交给 create()。重试时也是往这个列表里追加消息。
+    """
     # [1] 把 JSON Schema 整个放进提示词，模型就知道要输出哪些字段
     schema = json.dumps(BugReport.model_json_schema(), ensure_ascii=False)
     return [
@@ -104,6 +115,23 @@ def extract_bug_report(
     max_retries: int = 2,
     say: Callable[..., Any] = print,
 ) -> BugReport:
+    """从一条用户反馈里抽出一个校验过的 BugReport；校验失败，就带着错误信息让模型重做。
+
+    这就是文件顶部讲的四步：构造提示词、请求、校验、失败重试。
+
+    参数：
+        client      OpenAI 客户端
+        model       模型名
+        feedback    要分析的用户反馈
+        max_retries 最多重试几次。总共最多调用模型 max_retries + 1 次（第一次不算重试）
+        say         怎么输出过程，默认是 print。测试时换成收集到列表里的函数
+
+    返回：
+        校验通过的 BugReport 实例。
+
+    抛出：
+        RuntimeError  重试 max_retries 次之后，仍然拿不到合格的输出
+    """
     messages = build_messages(feedback)
     for attempt in range(1, max_retries + 2):
         # [2] response_format 只保证"是合法 JSON"，不保证内容符合我们的结构
@@ -136,6 +164,7 @@ def extract_bug_report(
 
 
 def main() -> None:
+    """入口：抽取一条 Bug 报告，并打印最终结果。"""
     settings = get_settings()
     report = extract_bug_report(get_client(settings), settings.model)
     print("最终结果：")

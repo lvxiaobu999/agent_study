@@ -32,6 +32,16 @@ def get_weather(city: Annotated[str, "城市名，例如：北京"] = "北京") 
 
 
 def run(model: ChatModel, question: str, tools: ToolRegistry) -> str:
+    """用真实模型和你写的注册表，走完一次工具调用回合，并把每一步打印出来。
+
+    参数：
+        model    真实模型
+        question 用户的问题
+        tools    你在作业里写的 ToolRegistry
+
+    返回：
+        模型的最终回答。模型没有调用工具时，就是它的直接回答。
+    """
     print("发给模型的工具清单：")
     for tool in tools.to_openai_tools():
         print(json.dumps(tool, ensure_ascii=False))
@@ -59,6 +69,7 @@ def run(model: ChatModel, question: str, tools: ToolRegistry) -> str:
 
 
 def main() -> None:
+    """入口：打印连接信息，读入问题，然后走一遍工具调用回合。"""
     settings = get_settings()
     print(f"连接 {settings.base_url}，模型 {settings.model}")
     question = input("问点什么（例如：北京天气怎么样？再帮我算 1287 加 343）> ").strip()

@@ -78,9 +78,18 @@ def stream_reply(
     emit: Callable[[str], Any],
     on_chunk: Callable[[ChatCompletionChunk], Any] | None = None,
 ) -> str:
-    """流式请求一次：每收到一小段文字就调用 emit(piece)，最后返回拼好的完整回复。
+    """流式请求一次：每收到一小段文字就调用一次 emit(piece)，最后返回拼好的完整回复。
 
-    on_chunk 是可选的观察口：每收到一块原始数据就调用一次，用来看 chunk 的结构。
+    参数：
+        client   OpenAI 客户端
+        model    模型名
+        messages 到目前为止的完整对话
+        emit     收到一小段文字时怎么显示，例如 print(piece, end="", flush=True)。
+                 观察模式下传一个什么都不做的函数
+        on_chunk 可选的观察口：每收到一块原始数据就调用一次，用来看 chunk 的结构
+
+    返回：
+        把所有 delta.content 拼起来的完整回复。思考过程（delta.reasoning_content）不在里面。
     """
     # [1] 加了 stream=True，create() 返回的不再是一个 ChatCompletion，而是一个要用 for 循环取的"流"
     stream = client.chat.completions.create(model=model, messages=messages, stream=True)
@@ -101,11 +110,20 @@ def stream_reply(
 
 
 def count_chunks(chunks: list[ChatCompletionChunk], field: str) -> int:
-    """数一数有多少块在某个字段上带了内容，例如 "content" 或 "reasoning_content"。"""
+    """数一数 chunks 里有多少块在指定字段上带了内容。
+
+    参数：
+        chunks  收到的原始数据块列表
+        field   要看的字段名："content"（正文）或 "reasoning_content"（思考过程）
+
+    只统计 choices 非空、并且 delta 上这个字段非空的块，所以第 1 块（只有 role）
+    和最后一块（只有 finish_reason）不会被算进去。
+    """
     return sum(1 for chunk in chunks if chunk.choices and getattr(chunk.choices[0].delta, field, None))
 
 
 def main() -> None:
+    """入口：解析命令行参数，决定是逐字输出，还是用 --raw 只看原始数据块。"""
     # sys.argv 是命令行参数列表：argv[0] 是脚本路径，argv[1:] 才是用户传进来的内容
     # 命令行里带 --raw 就进入观察模式（只打印原始数据块，不逐字输出）
     show_raw = RAW_FLAG in sys.argv[1:]

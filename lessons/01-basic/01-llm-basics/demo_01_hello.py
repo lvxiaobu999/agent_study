@@ -99,6 +99,14 @@ from agentkit.models import Message
 
 
 def hello(client: OpenAI, model: str) -> None:
+    """做一次最小的模型调用，并把结果打印出来。
+
+    参数：
+        client  OpenAI 客户端，见 agentkit.config.get_client
+        model   模型名
+
+    没有返回值：这个示例的重点是把 response 整个打印出来给你看（见文件顶部的 [3] [4]）。
+    """
     # [2] 准备消息。模型没有记忆，每次都要把完整对话发给它。
     messages: list[Message] = [
         {"role": "system", "content": "你是一个简洁的技术助手，回答不超过 50 字。"},
@@ -124,6 +132,7 @@ def hello(client: OpenAI, model: str) -> None:
 
 
 def main() -> None:
+    """入口：读配置、创建客户端，然后做一次最小调用。"""
     # 第 0 步：读配置、建客户端。base_url + api_key 决定"连哪一家厂商"。
     settings = get_settings()
     print(f"连接 {settings.base_url}，模型 {settings.model}\n")

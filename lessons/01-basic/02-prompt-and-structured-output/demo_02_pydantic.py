@@ -98,12 +98,22 @@ BAD_INPUT = {
 
 
 def describe_error(exc: ValidationError) -> list[str]:
-    """把 Pydantic 的报错整理成人能读的几行。"""
+    """把 Pydantic 的报错整理成人能读的几行，每一行是"字段: 说明"。
+
+    参数：
+        exc  model_validate 校验失败时抛出的 ValidationError
+
+    返回：
+        字符串列表，例如 ["severity: Input should be '低', '中' or '高'",
+        "suspected_component: Field required"]。
+        demo 03 用同样的写法，在重试时告诉模型哪里错了。
+    """
     # [4] 每一项有 loc（位置）、msg（说明）、type（类别）、input（原始值）
     return [f"{'.'.join(str(part) for part in error['loc'])}: {error['msg']}" for error in exc.errors()]
 
 
 def main() -> None:
+    """入口：依次演示生成 JSON Schema、校验合法输入、拦截非法输入。"""
     print("1) JSON Schema：模型和程序之间的合同，规定输出长什么样")
     # [3] 返回一个 dict：type / properties / required / title / description
     print(json.dumps(BugReport.model_json_schema(), ensure_ascii=False, indent=2))

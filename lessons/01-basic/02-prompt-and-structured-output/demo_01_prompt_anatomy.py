@@ -80,7 +80,17 @@ STRONG_PROMPT = """你是前端团队的 Bug 分诊助手。请根据用户反�
 
 
 def analyze(client: OpenAI, model: str, prompt: str, feedback: str = FEEDBACK) -> str:
-    """用给定的 Prompt 分析反馈，返回模型的原始回复。"""
+    """用一个 Prompt 让模型分析一条用户反馈，返回模型的原始回复（一段自由文本）。
+
+    参数：
+        client   OpenAI 客户端
+        model    模型名
+        prompt   指令部分，例如 WEAK_PROMPT 或 STRONG_PROMPT
+        feedback 要分析的用户反馈，默认是文件顶部的 FEEDBACK
+
+    两次调用只让 prompt 这一个变量不同（temperature 固定为 0.2），
+    结果的差异才能归因到 Prompt 上。
+    """
     # [1][2] 指令（prompt）在前，数据（feedback）用标签包起来放在后面
     messages = [
         {"role": "user", "content": f"{prompt}\n\n用户反馈：\n<feedback>\n{feedback}\n</feedback>"},
@@ -92,6 +102,16 @@ def analyze(client: OpenAI, model: str, prompt: str, feedback: str = FEEDBACK) -
 
 
 def compare(client: OpenAI, model: str, say: Callable[..., Any] = print) -> tuple[str, str]:
+    """用同一个反馈，分别跑弱 Prompt 和强 Prompt，把两段结果打印出来对比。
+
+    参数：
+        client  OpenAI 客户端
+        model   模型名
+        say     怎么输出，默认是 print。测试时换成不打印的函数
+
+    返回：
+        (弱 Prompt 的结果, 强 Prompt 的结果)
+    """
     weak = analyze(client, model, WEAK_PROMPT)
     strong = analyze(client, model, STRONG_PROMPT)
     say(f"===== 弱 Prompt：{WEAK_PROMPT} =====\n{weak}\n")
@@ -100,6 +120,7 @@ def compare(client: OpenAI, model: str, say: Callable[..., Any] = print) -> tupl
 
 
 def main() -> None:
+    """入口：用同一个反馈，对比弱 Prompt 和强 Prompt 的结果。"""
     settings = get_settings()
     compare(get_client(settings), settings.model)
 

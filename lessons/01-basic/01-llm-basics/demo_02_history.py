@@ -67,7 +67,17 @@ def chat_loop(
     ask: Callable[[str], str] = input,
     say: Callable[..., Any] = print,
 ) -> list[Message]:
-    """运行一个多轮对话，返回结束时的完整历史。"""
+    """运行一个多轮对话：反复"读用户的话、发给模型、打印回复"，直到用户输入 exit（或 quit、q）。
+
+    参数：
+            client  OpenAI 客户端
+            model   模型名
+            ask     怎么读取用户输入，默认是 input。测试时换成一个假函数，就不用人真的打字
+            say     怎么输出，默认是 print。测试时换成收集到列表里的函数
+
+    返回：
+            结束时的完整历史（messages 列表），第 0 条是 system 消息。
+    """
     messages: list[Message] = [{"role": "system", "content": SYSTEM_PROMPT}]
     say("输入 exit 退出。先告诉它一个数字，再问它'我刚才说的数字是多少'，看看它记不记得。")
     while True:
@@ -97,6 +107,7 @@ def chat_loop(
 
 
 def main() -> None:
+    """入口：读配置、创建客户端，开始多轮对话。"""
     settings = get_settings()
     chat_loop(get_client(settings), settings.model)
 
