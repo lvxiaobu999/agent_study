@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+import functools
+import json
 from typing import Any
 
 from agentkit.models import ToolCall
@@ -52,7 +54,27 @@ def tool_schema(func: Callable[..., Any]) -> dict[str, Any]:
       - 遇到 _TYPE_TO_SCHEMA 里没有的类型（比如 dict），抛 TypeError。
       - 返回值注解不是参数，要忽略。
     """
-    ...
+    func_name = func.__name__
+    func_description = func.__doc__.strip().splitlines()[0] if func.__doc else ""
+    function_args = func.__annotations__
+
+    return {
+        "name": func_name,
+        "description": func_description,
+        "parameters": {
+            "type": "object",
+            "properties": {
+                arg_name: _TYPE_TO_SCHEMA[arg_type]
+                for arg_name, arg_type in function_args.items()
+                if arg_name != "return"
+            },
+            "required": [
+                arg_name
+                for arg_name, arg_type in function_args.items()
+                if arg_name != "return" and not hasattr(func, "__defaults__") or arg_name not in func.__defaults__
+            ],
+        },
+    }
 
 
 class ToolRegistry:
@@ -77,18 +99,41 @@ class ToolRegistry:
         - 名字重复：抛 ValueError，报错信息里要包含重复的工具名。
         - 返回值始终是 func 本身。
         """
-        ...
+        def decorator(tool_func: Callable[..., Any]):
+            tool_name = name or tool_func.__name__
+            tool_description = description or (tool_func.__doc__.strip().splitlines()[0])
+            tool = Tool(
+                name=tool_name,
+                description=tool_description,
+                parameters=tool_schema(tool_func),
+                func=tool_func
+            )
+            self._tools[tool_name] = tool
+
+            return decorator(func)
+
+
+        
 
     def get(self, name: str) -> Tool:
         """TODO 3：按名字取工具，找不到时抛 KeyError。"""
-        ...
+        if name not in self._tools:
+            raise KeyError(f"没有名为 {name} 的工具。可用的工具：{', '.join(self._tools)}")
+        return self._tools[name]
 
     def to_openai_tools(self) -> list[dict[str, Any]]:
         """TODO 4：生成 OpenAI 格式的工具列表，顺序和注册顺序一致。
 
         每一项形如 {"type": "function", "function": {"name", "description", "parameters"}}。
         """
-        ...
+        return [{
+            "type": "function",
+            "function": {
+                "name": tool.name,
+                "description": tool.description,
+                "parameters": tool.parameters,
+            },
+        } for tool in self._tools]
 
     def execute(self, name: str, arguments_json: str) -> str:
         """TODO 5：执行工具并把结果转成 JSON 字符串。
@@ -100,7 +145,22 @@ class ToolRegistry:
         - 函数内部抛了异常：把异常类型和内容写进去。
         结果里有无法转 JSON 的对象（比如日期）时，用 str() 兜底。
         """
-        ...
+
+        if name not in self._tools:
+            return f"错误：没有名为 {name} 的工具。可用的工具：{', '.join(self._tools)}"
+
+        try:
+            arguments = json.loads(arguments_json or "{}")
+        except json.JSONDecodeError as exc:
+            return f"错误：arguments 不是合法 JSON（{exc.msg}）。原始内容：{arguments_json}"
+
+        try:
+            result = self._tools[name].func(**arguments)
+        except Exception as exc:
+            return f"错误：工具 {name} 执行失败（{type(exc).__name__}: {exc}）"
+
+        return result
+        
 
     def call(self, tool_call: ToolCall) -> str:
         """便捷方法：直接执行模型发来的一个 ToolCall。"""
